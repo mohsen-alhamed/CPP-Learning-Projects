@@ -1,0 +1,6 @@
+﻿  Bank_Project_C++.cpp
+C:\Users\M7SEN\source\repos\Bank_Project_C++\Bank_Project_C++.cpp(133,32): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project_C++\Bank_Project_C++.cpp(396,7): warning C4101: 'returnToMainMenu': unreferenced local variable
+C:\Users\M7SEN\source\repos\Bank_Project_C++\Bank_Project_C++.cpp(334): warning C4715: 'deleteClientByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project_C++\Bank_Project_C++.cpp(371): warning C4715: 'updateClientByAccountNumber': not all control paths return a value
+  Bank_Project_C++.vcxproj -> C:\Users\M7SEN\source\repos\Bank_Project_C++\x64\Debug\Bank_Project_C++.exe
