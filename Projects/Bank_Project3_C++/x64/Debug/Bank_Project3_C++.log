@@ -1,0 +1,16 @@
+﻿  Bank_Project3_C++.cpp
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(152,32): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(565,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(572,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(579,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(586,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(593,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(600,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(607,21): warning C4244: '+=': conversion from 'double' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(360): warning C4715: 'deleteClientByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(397): warning C4715: 'updateClientByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(483): warning C4715: 'withdrawByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(435): warning C4715: 'depositByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(906): warning C4715: 'updateUserByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project3_C++\Bank_Project3_C++.cpp(936): warning C4715: 'deleteUserByUsername': not all control paths return a value
+  Bank_Project3_C++.vcxproj -> C:\Users\M7SEN\source\repos\Bank_Project3_C++\x64\Debug\Bank_Project3_C++.exe
