@@ -1,0 +1,30 @@
+solution1:
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+#include <cstdlib> 
+using namespace std;
+
+float readNumber(string message)
+{
+	float number = 0;
+	cout << message;
+	cin >> number;
+	return number;
+	
+}
+
+int mySqrt(float number)
+{
+	return pow(number, 0.5);
+}
+
+int main()
+{
+	float number = readNumber("Please Enter a Number:");
+	cout << "my sqrt result: " << mySqrt(number) << endl;
+	cout << "c++ sqrt result: " << sqrt(number) << endl;
+}
+--=================================================================================================

@@ -1,0 +1,43 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+string readText()
+{
+    string text;
+    cout << "Please Enter Text: ";
+    getline(cin, text);
+    return text;
+}
+
+string EncryptText(string text, short encryptionKey)
+{
+    for (int i = 0; i <= text.length(); i++)
+    {
+        text[i] = char((int)text[i] + encryptionKey);
+    }
+    return text;
+}
+
+string DecryptText(string text, short encryptionKey)
+{
+    for (int i = 0; i <= text.length(); i++)
+    {
+        text[i] = char((int)text[i] - encryptionKey);
+    }
+    return text;
+}
+
+int main(int argc, char **argv)
+{
+    const short encryptionKey = 2;
+
+    string text = readText();
+    string textAfterEncryption = EncryptText(text, encryptionKey);
+    string textAfterDecryption = DecryptText(textAfterEncryption, encryptionKey);
+
+    cout << "text before Encryption: " << text << endl;
+    cout << "text after Encryption: " << textAfterEncryption << endl;
+    cout << "text after Decryption: " << textAfterDecryption << endl;
+}

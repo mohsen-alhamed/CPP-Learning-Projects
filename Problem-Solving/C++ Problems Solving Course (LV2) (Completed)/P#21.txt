@@ -1,0 +1,151 @@
+solution 1:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+char RandomNumber(int From, int To)
+{
+    // Function to generate a random number
+    int randNum = rand() % (To - From + 1) + From;
+}
+
+char randomKey()
+{
+    for (int i = 1; i <= 4; i++)
+    {
+        for (int j = 1; j <= 4; j++)
+        {
+            cout << RandomNumber(65, 90);
+        }
+        cout << "-";
+    }
+}
+
+void randomSerialKeys(int counter)
+{
+
+    for (int i = 1; i <= counter; i++)
+    {
+        randomKey();
+        cout << endl;
+    }
+}
+
+int main()
+{
+    // Seeds the random number generator in C++, called only once
+    srand((unsigned)time(NULL));
+    int counter;
+    cout << "Please Enter a Number: ";
+    cin >> counter;
+    randomSerialKeys(counter);
+}
+--=================================================================================================
+
+solution2:
+
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << message;
+        cin >> number;
+    }
+    return number;
+}
+
+int RandomNumber(int From, int To)
+{
+    // Function to generate a random number
+    int randNum = rand() % (To - From + 1) + From;
+    return randNum;
+}
+
+enum enCharType
+{
+    SamallLetter = 1,
+    CapitalLetter = 2,
+    SpecialCharacter = 3,
+    Digit = 4
+};
+char GetRandomCharacter(enCharType CharType)
+{
+    switch (CharType)
+    {
+    case enCharType::SamallLetter:
+    {
+        return char(RandomNumber(97, 122));
+        break;
+    }
+    case enCharType::CapitalLetter:
+    {
+        return char(RandomNumber(65, 90));
+        break;
+    }
+    case enCharType::SpecialCharacter:
+    {
+        return char(RandomNumber(33, 47));
+        break;
+    }
+    case enCharType::Digit:
+    {
+        return char(RandomNumber(48, 57));
+        break;
+    }
+    }
+}
+
+string generateWord(enCharType charType, short length)
+{
+    string word;
+
+    for (int i = 1; i < length; i++)
+    {
+        word = word + GetRandomCharacter(charType);
+    }
+    return word;
+}
+
+string generateKey()
+{
+
+    string key = "";
+
+    key = generateWord(enCharType::CapitalLetter, 5) + "-";
+    key = key + generateWord(enCharType::CapitalLetter, 5) + "-";
+    key = key + generateWord(enCharType::CapitalLetter, 5) + "-";
+    key = key + generateWord(enCharType::CapitalLetter, 5);
+
+    return key;
+}
+
+void generateKeys(short numberOfKeys)
+{
+    for (int i = 1; i <= numberOfKeys; i++)
+    {
+        cout << "Key [" << i << "]: ";
+        cout << generateKey() << endl;
+    }
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    generateKeys(checkPositiveNumber("Please Enter How Many Keys You Want to Generate: "));
+
+    return 0;
+}

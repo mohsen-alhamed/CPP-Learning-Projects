@@ -1,0 +1,37 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber()
+{
+
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << "please enter a number that is Positive: ";
+        cin >> number; // 1234.
+    }
+    return number;
+}
+
+int ReverseDigitsSum(int number)
+{
+
+    int remainder = 0;
+    int sum = 0;
+    while (number > 0)
+    {
+
+        remainder = number % 10; // 1234 ------> 4.
+        number = number / 10;    // 1234 ------> 123.
+        cout << remainder << endl;
+        sum += remainder;
+    }
+    return sum;
+}
+
+int main(int argc, char **argv)
+{
+    cout << "sum = " << ReverseDigitsSum(checkPositiveNumber());
+}

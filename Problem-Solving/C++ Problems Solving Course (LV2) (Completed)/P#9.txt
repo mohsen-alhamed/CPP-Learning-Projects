@@ -1,0 +1,60 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+
+    cout << message;
+    int number = 0;
+    while (number <= 0)
+    {
+        cin >> number; // 1234.
+    }
+    return number;
+}
+
+int countDigitFrequency(short digitToCheck, int number)
+{
+
+    int remainder = 0;
+    int count = 0;
+    int temp = 0;
+
+    while (number > 0)
+    {
+        remainder = number % 10; // 4.
+        number = number / 10;    // 1234 ------> 123.
+        temp = remainder;
+        if (digitToCheck == remainder)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+void printAllDigitsFrequency(int number)
+{
+    short AlldigitToCheck = 0;
+
+    for (int i = 1; i < 10; i++)
+    {
+        AlldigitToCheck = countDigitFrequency(i, number);
+
+        if (AlldigitToCheck > 0)
+        {
+            cout << "Digit " << i << " Frequencey is " << AlldigitToCheck << " Time(s).\n";
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+
+    int number = checkPositiveNumber("Please enter a positive number: "); // 224411
+    printAllDigitsFrequency(number); // 1 ---> 2\n 2 --->2\n 4 ---2\n
+
+}

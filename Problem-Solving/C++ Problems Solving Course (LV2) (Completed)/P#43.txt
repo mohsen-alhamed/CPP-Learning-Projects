@@ -1,0 +1,68 @@
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int& arrLength) 
+{
+	cout << "Enter the Number of The Elements: ";
+	cin >> arrLength;
+
+	for (int i = 0; i < arrLength; i++) 
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void PrintArray(int arr[100], int arrLength)
+{
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		cout << arr[i] << " ";
+
+	}
+	
+}
+
+int printEvenNumbersCount(int arr[100], int arrLength)
+{
+	int count = 0;
+	for(int i = 0; i < arrLength; i++)
+	{
+		if(arr[i] % 2 == 0)
+		{
+			count = count + 1;
+		}
+	}
+	
+	return count;
+}
+
+int main()
+{
+	int arr[100];
+	int arrLength;
+	
+	//fill array:
+	fillArrayWithRandomNumbers(arr, arrLength);
+	//print array:
+	cout << "\nArray Elements: ";
+	PrintArray(arr, arrLength);
+	cout << endl;
+	//print odd numbers count:
+	cout << "\nEven numbers count is: " << printEvenNumbersCount(arr, arrLength);	
+}
+

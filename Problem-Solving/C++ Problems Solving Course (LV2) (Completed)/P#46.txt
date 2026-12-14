@@ -1,0 +1,70 @@
+Solution1:
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+#include <cstdlib> 
+using namespace std;
+
+int readNumber(string message)
+{
+	int number = 0;
+	cout << message;
+	cin >> number;
+	return number;
+	
+}
+
+void myABS(int number)
+{
+	if(number < 0)
+		cout << "my abs result = " << number * (-1);
+	else
+		cout << "my abs result = " << number;
+}
+
+int main()
+{
+	int number = readNumber("please enter a number: ");
+	myABS(number);
+	cout << endl;
+	cout << "c++ abs result = " << abs(number);
+	
+}
+
+--=================================================================================================
+Solution2:
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+#include <cstdlib> 
+using namespace std;
+
+float readNumber(string message)
+{
+	float number = 0;
+	cout << message;
+	cin >> number;
+	return number;
+	
+}
+
+float myABS(float number)
+{
+	if(number > 0)
+		return number;
+	else
+		return number * -1;
+}
+
+int main()
+{
+	float number = readNumber("please enter a number: ");
+	cout << "my abs result = " << myABS(number) << endl;
+	cout << "c++ abs result = " << abs(number) << endl;
+	
+}
+

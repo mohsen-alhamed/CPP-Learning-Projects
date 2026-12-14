@@ -1,0 +1,72 @@
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int readNumber(string message)
+{
+	cout << message;
+	int number = 0;
+	cin >> number;
+	return number;
+}
+
+void addArrayElement(int number, int arr[100], int& arrLength)
+{
+	arrLength++;
+	arr[arrLength - 1] = number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int& arrLength)
+{
+	for(int i = 0; i < arrLength; i++)
+	{
+		arr[i] = randomNumber(1, 100);
+	}
+}
+
+void copyArrayUsingAddArrayElement(int firstArray[100], int secondArray[100], int& firstArrLength, int& secondArrLength2)
+{
+	for (int i = 0; i < firstArrLength; i++)
+		addArrayElement(firstArray[i], secondArray, secondArrLength2);
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+	cout << "\n";
+}
+
+int main()
+{
+	int arr[100];
+	int arr2[100];
+	int arrLength = 0;
+	int arrLength2 = 0;
+
+	arrLength = readNumber("Please Enter The Array Length: ");
+
+	fillArrayWithRandomNumbers(arr, arrLength);
+
+	cout << "\nArray1 Elements: ";
+	printArray(arr, arrLength);
+
+	//copy first array to the second array:
+	copyArrayUsingAddArrayElement(arr, arr2, arrLength, arrLength2);
+
+	cout << "\nArray2 Elements: ";
+	printArray(arr2, arrLength2);
+
+	return 0;
+}
+
+

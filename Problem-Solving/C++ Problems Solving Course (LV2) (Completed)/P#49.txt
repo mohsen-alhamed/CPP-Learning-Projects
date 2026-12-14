@@ -1,0 +1,80 @@
+solution1:
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+#include <cstdlib> 
+using namespace std;
+
+float readNumber(string message)
+{
+	float number = 0;
+	cout << message;
+	cin >> number;
+	return number;
+	
+}
+
+int myFloor(float number)
+{
+	int intPart;
+	intPart = int(number); //Example: 10.7 >>>>>> (10 ONLY).
+	
+	if (intPart >= 0)
+		return intPart;
+	else
+		return	intPart - 1;
+}
+
+int main()
+{
+	float number = readNumber("Please Enter a Number:");
+	cout << "my floor result: " << myFloor(number) << endl;
+	cout << "c++ floor result: " << floor(number) << endl;
+}
+--=================================================================================================
+Solution2(true):
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+#include <cstdlib> 
+using namespace std;
+
+float readNumber(string message)
+{
+	float number = 0;
+	cout << message;
+	cin >> number;
+	return number;
+	
+}
+
+float getFractionPart(float number)
+{
+	return number - int(number); //Example: 10.7 >>>>>> (0.7 ONLY).
+}
+
+int myCeil(float number)
+{
+	if(abs(getFractionPart(number)) > 0)
+	{
+		if(number > 0)
+			return int(number) + 1;
+		else
+			return int(number);
+	}
+	else
+		return number;
+}
+
+int main()
+{
+	float number = readNumber("Please Enter a Number:");
+	cout << "my ceil result: " << myCeil(number) << endl;
+	cout << "c++ ceil result: " << ceil(number) << endl;
+}
+
+

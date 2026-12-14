@@ -1,0 +1,91 @@
+first solution:
+
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << message;
+        cin >> number; // 1234.
+    }
+    return number;
+}
+
+int ReverseNumber(int number)
+{
+
+    int remainder = 0;
+    int number2 = 0;
+
+    while (number > 0)
+    {
+        remainder = number % 10;            // 4.
+        number = number / 10;               // 1234 ------> 123.
+        number2 = number2 * 10 + remainder; // 4
+    }
+    return number2;
+}
+
+bool checkIsPalindromeNumber(int number)
+{
+
+    if (number == ReverseNumber(number)) // number (12321) == the reverse of number (12321).
+        return true;
+    else
+        return false;
+}
+
+int main(int argc, char **argv)
+{
+    cout << checkIsPalindromeNumber(ReverseNumber(checkPositiveNumber("enter a number to see if its Palindrome or Not: ")));
+}
+
+===========================================================================================================================
+
+second solution:
+
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << message;
+        cin >> number; // 1234.
+    }
+    return number;
+}
+
+int ReverseNumber(int number)
+{
+
+    int remainder = 0;
+    int number2 = 0;
+
+    while (number > 0)
+    {
+        remainder = number % 10;            // 4.
+        number = number / 10;               // 1234 ------> 123.
+        number2 = number2 * 10 + remainder; // 4
+    }
+    return number2;
+}
+
+bool checkIsPalindromeNumber(int number)
+{
+    return number == ReverseNumber(number);
+}
+
+int main(int argc, char **argv)
+{
+    cout << checkIsPalindromeNumber(ReverseNumber(checkPositiveNumber("enter a number to see if its Palindrome or Not: ")));
+}

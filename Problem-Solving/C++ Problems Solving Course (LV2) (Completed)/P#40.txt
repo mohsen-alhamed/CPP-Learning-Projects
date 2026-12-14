@@ -1,0 +1,85 @@
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+short findNumberPositionInArray(int arr[100], int arrLength, int findNumber)
+{
+
+	for (int i = 1; i <= arrLength + 1; i++)
+	{
+
+		if (arr[i] == findNumber)
+			return i;
+	}
+	return -1;
+}
+
+bool checkNumberInArray(int number, int arr[100], int arrLength)
+{
+	return findNumberPositionInArray(arr, arrLength, number) != -1;
+}
+
+void addArrayElement(int number, int arr[100], int& arrLength)
+{
+	arrLength++;
+	arr[arrLength - 1] = number;
+}
+
+void fillArrayWithNumbers(int arr[100], int& arrLength)
+{
+	arrLength = 10;
+	arr[0] = 10;
+	arr[1] = 10;
+	arr[2] = 10;
+	arr[3] = 50;
+	arr[4] = 50;
+	arr[5] = 70;
+	arr[6] = 70;
+	arr[7] = 70;
+	arr[8] = 70;
+	arr[9] = 90;
+}
+
+void copyOnlyDistinctNumbersOfArray(int firstArray[100], int secondArray[100], int firstArrLength, int& secondArrLength2)
+{
+	for (int i = 0; i < firstArrLength; i++)
+	{
+		if (!checkNumberInArray(firstArray[i], secondArray, secondArrLength2))
+		{
+			addArrayElement(firstArray[i], secondArray, secondArrLength2);
+		}
+
+	}
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+	cout << "\n";
+}
+
+int main()
+{
+	int arrSource[100];
+	int arrDestination[100];
+	int arrSourceLength = 0;
+	int arrDestinationLength = 0;
+
+	fillArrayWithNumbers(arrSource, arrSourceLength);
+
+	cout << "\nArray1 Elements: ";
+	printArray(arrSource, arrSourceLength);
+
+	copyOnlyDistinctNumbersOfArray(arrSource, arrDestination, arrSourceLength, arrDestinationLength);
+
+	cout << "\nArray2 Elements: ";
+	printArray(arrDestination, arrDestinationLength);
+
+	return 0;
+}
+
+

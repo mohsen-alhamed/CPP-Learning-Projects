@@ -1,0 +1,158 @@
+solution1:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int& arrLength)
+{
+	cout << "Enter the Number of The Elements: ";
+	cin >> arrLength;
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+
+	cout << "\n";
+}
+
+void copyArray(int firstArr[100], int secondArr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		secondArr[i] = firstArr[i];
+}
+
+void sumTwoArray(int sumArray[100], int firstArr[100], int secondArr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		sumArray[i] = secondArr[i] += firstArr[i];
+}
+
+
+int main() {
+
+	srand((unsigned)time(NULL));
+	int arr[100];
+	int arr2[100];
+	int sumArray[100];
+	int arrLength;
+	
+
+	fillArrayWithRandomNumbers(arr, arrLength);
+	cout << "\nArray1 Elements: ";
+	printArray(arr, arrLength);
+
+	copyArray(arr, arr2, arrLength);
+
+	cout << "\nArray2 Elements: ";
+	printArray(arr2, arrLength);
+
+	sumTwoArray(sumArray, arr, arr2, arrLength);
+	
+	cout << "\nSum Array1 And Array2 Elements: ";
+	printArray(sumArray, arrLength);
+
+	
+
+
+	return 0;
+}
+--=================================================================================================
+
+solution2:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int checkPositiveNumber(string message)
+{
+
+	cout << message;
+	int number = 0;
+	while (number <= 0)
+	{
+		cin >> number; 
+	}
+	return number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int arrLength)
+{
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+
+	cout << "\n";
+}
+
+void sumTwoArray(int sumArray[100], int firstArr[100], int secondArr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		sumArray[i] = secondArr[i] += firstArr[i];
+}
+
+
+int main() {
+
+	srand((unsigned)time(NULL));
+	int arr[100];
+	int arr2[100];
+	int sumArray[100];
+	int arrLength = checkPositiveNumber("Please Enter The Length of The Array: ");
+	
+	fillArrayWithRandomNumbers(arr, arrLength);
+	fillArrayWithRandomNumbers(arr2, arrLength);
+	cout << "\nArray1 Elements: ";
+	printArray(arr, arrLength);
+
+	cout << "\nArray2 Elements: ";
+	printArray(arr2, arrLength);
+
+	sumTwoArray(sumArray, arr, arr2, arrLength);
+	
+	cout << "\nSum Array1 And Array2 Elements: ";
+	printArray(sumArray, arrLength);
+
+	return 0;
+}
+

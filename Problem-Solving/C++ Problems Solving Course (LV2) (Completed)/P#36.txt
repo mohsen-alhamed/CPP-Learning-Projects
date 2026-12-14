@@ -1,0 +1,128 @@
+solution1:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+	cout << message;
+	int number = 0;
+	while (number <= 0)
+	{
+		cin >> number; 
+	}
+	return number;
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+		cout << "\n";
+}
+
+int main() {
+
+	int arr[100];
+	int arrLength = 0;
+	int enterNumber = 0;
+	int add;
+
+	enterNumber = checkPositiveNumber("Please Enter a Number: ");
+	arr[0] = enterNumber;
+	arrLength += 1;
+
+	for(int i = 1; i <= arrLength; i++)
+	{
+		cout << "Do You Want to Add More Numbers ? (0 = [No], 1 = [Yes]): ";
+		cin >> add;
+
+		if(add == 1)
+		{
+			enterNumber = checkPositiveNumber("Please Enter a Number: ");
+			arr[i] = enterNumber;
+			arrLength += 1;
+			
+		}
+		else if(add == 0)
+		{
+			break;
+		}
+
+	}
+	cout << "Array Length: ";
+	cout << arrLength;
+	cout << "\nArray Elements: ";
+	printArray(arr, arrLength);
+
+}
+
+--=================================================================================================
+
+solution2:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int readNumber()
+{
+	int number = 0;
+	cin >> number; 
+	return number;
+}
+
+void addArrayElement(int number, int arr[100], int& arrLength)
+{
+	arrLength++;
+	arr[arrLength - 1] = number;
+}
+
+void inputUserNumberInArray(int arr[100], int& arrLength)
+{
+	bool addMore = true;
+
+	do
+	{
+		cout << "Please Enter a Number: ";
+		addArrayElement(readNumber(), arr, arrLength);
+
+		cout << "Do You Want to Add More Numbers ? (1=[Yes], 0=[No]): ";
+		cin >> addMore;
+
+	} while (addMore);
+
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+		cout << "\n";
+}
+
+int main() 
+{
+
+	int arr[100]; 
+	int arrLength = 0;
+	
+	inputUserNumberInArray(arr, arrLength);
+
+	cout << "Array Length: ";
+	cout << arrLength;
+	cout << "\nArray Elements: ";
+	printArray(arr, arrLength);
+
+	return 0;
+
+}
+
+

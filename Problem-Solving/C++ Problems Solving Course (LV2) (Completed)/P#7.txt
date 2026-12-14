@@ -1,0 +1,60 @@
+solution#1:
+
+int main(int argc, char **argv)
+{
+
+    int num;
+    string strNum;
+    cout << "enter numbers: ";
+    cin >> num;
+
+    strNum = to_string(num);
+
+    for (int i = strNum.length() - 1; i >= 0; i--)
+    {
+
+        cout << strNum[i];
+    }
+}
+==================================================
+
+solution#2:
+
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber()
+{
+
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << "please enter a number that is Positive: ";
+        cin >> number; // 1234.
+    }
+    return number;
+}
+
+int ReverseNumber(int number)
+{
+
+    int remainder = 0;
+    int number2 = 0;
+
+    while (number > 0)
+    {
+
+        remainder = number % 10;            // 4.
+        number = number / 10;               // 1234 ------> 123.
+        number2 = number2 * 10 + remainder; // 4
+    }
+    return number2;
+}
+
+int main(int argc, char **argv)
+{
+
+    cout << "the reverse number = " << ReverseNumber(checkPositiveNumber());
+}

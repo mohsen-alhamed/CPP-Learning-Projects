@@ -1,0 +1,111 @@
+solution1:
+
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+void printWordFromAAAtoZZZ()
+{
+    int trial = 1;
+    string word = "";
+    string password;
+    cout << "please enter a password: ";
+    cin >> password;
+    bool stop = true;
+
+    for (int i = 65; i <= 70; i++)
+    {
+        if (password == word)
+        {
+            cout << "password is " << word << endl;
+            cout << "found after" << trial << "Trial(s)";
+            stop = false;
+            break;
+        }
+        for (int j = 65; j <= 70; j++)
+        {
+            if (password == word)
+            {
+                cout << "password is " << word << endl;
+                cout << "found after" << trial << "Trial(s)";
+                stop = false;
+                break;
+            }
+            for (int k = 65; k <= 70; k++)
+            {
+                word = word + char(i);
+                word = word + char(j);
+                word = word + char(k);
+
+                cout << "Trial " << "[" << trial << "]: " << word << endl;
+                trial = trial + 1;
+                if (password == word)
+                {
+                    cout << "password is " << word << endl;
+                    cout << "found after" << trial << "Trial(s)";
+                    stop = false;
+                    break;
+                }
+                word = "";
+            }
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+    printWordFromAAAtoZZZ();
+}
+
+--=================================================================================================
+
+solution2:
+
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+string readPassword(string message)
+{
+    string password;
+    cout << message;
+    cin >> password;
+    return password;
+}
+
+bool guessPassword(string originalPassword)
+{
+    int trial = 1;
+    string word = "";
+    for (int i = 65; i <= 70; i++)
+    {
+        for (int j = 65; j <= 70; j++)
+        {
+
+            for (int k = 65; k <= 70; k++)
+            {
+                word = word + char(i);
+                word = word + char(j);
+                word = word + char(k);
+
+                cout << "Trial " << "[" << trial << "]: " << word << endl;
+                trial = trial + 1;
+                if (originalPassword == word)
+                {
+                    cout << endl;
+                    cout << "password is " << word << endl;
+                    cout << "found after " << trial << " Trial(s)";
+                    return true;
+                }
+                word = "";
+            }
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+    guessPassword(readPassword("Please Enter a Password consists of 3 Capital Letters: "));
+}

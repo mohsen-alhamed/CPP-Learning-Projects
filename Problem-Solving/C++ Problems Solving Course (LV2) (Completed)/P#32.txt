@@ -1,0 +1,71 @@
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int checkPositiveNumber(string message)
+{
+
+	cout << message;
+	int number = 0;
+	while (number <= 0)
+	{
+		cin >> number; 
+	}
+	return number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int arrLength)
+{
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void copyArrayInReverseOrder(int firstArray[100], int secondArray[100], int arrLength)
+{
+	for (int i = 0; i <= arrLength - 1; i++) 
+	{
+		secondArray[i] = firstArray[arrLength-1-i];
+	}
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i <= arrLength - 1; i++)
+		cout << arr[i] << " ";
+
+	cout << "\n";
+}
+
+int main() {
+
+	srand((unsigned)time(NULL));
+	int arr[100];
+	int arr2[100];
+	int arrLength = checkPositiveNumber("Please Enter The Length of The Array: ");
+	
+	fillArrayWithRandomNumbers(arr, arrLength);
+	cout << "\nArray1 Elements: ";
+	printArray(arr, arrLength);
+
+	copyArrayInReverseOrder(arr, arr2, arrLength);
+
+	cout << "\nArray1 Elements in Reversed Order: ";
+	printArray(arr2, arrLength);
+
+	return 0;
+}

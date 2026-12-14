@@ -1,0 +1,32 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(string message)
+{
+    int number = 0;
+    while (number <= 0)
+    {
+        cout << message;
+        cin >> number;
+    }
+    return number;
+}
+
+void printInvertedNumber(int number)
+{
+    for (int i = number; i > 0; i--)
+    {
+        for (int j = 1; j <= i; j++)
+        {
+            cout << i;
+        }
+        cout << endl;
+    }
+}
+
+int main(int argc, char **argv)
+{
+    printInvertedNumber(checkPositiveNumber("please enter a positive number: "));
+}

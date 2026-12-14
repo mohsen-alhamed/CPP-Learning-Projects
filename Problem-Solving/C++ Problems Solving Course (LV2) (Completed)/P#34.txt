@@ -1,0 +1,177 @@
+solution1:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int checkPositiveNumber(string message)
+{
+
+	cout << message;
+	int number = 0;
+	while (number <= 0)
+	{
+		cin >> number; 
+	}
+	return number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int arrLength)
+{
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i <= arrLength - 1; i++)
+		cout << arr[i] << " ";
+		cout << "\n";
+}
+
+void searchArrayElements(int arr[100], int arrLength, int findNumber)
+{
+
+	int order = 0;
+	int position = 0;
+
+	for(int i = 1; i <= arrLength + 1; i++)
+	{
+
+		if(arr[i] == findNumber)
+		{
+			position = position + i;
+			order = order + i + 1;
+
+		}
+	
+	}
+	cout << "The Number You Are Looking For is: " << findNumber << endl;
+	cout << "The Number Found at Position: " << position << endl;
+	cout << "The Number Found its Order: " << order << endl;
+
+}
+
+int main() {
+
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+	int arrLength = checkPositiveNumber("Please Enter The Length of The Array: ");
+	fillArrayWithRandomNumbers(arr, arrLength);
+
+	cout << "\nArray Elements:" << endl;
+	printArray(arr, arrLength);
+
+	int findNumber = checkPositiveNumber("Please Enter a Number You Want To Find Inside The Array: ");
+	
+	cout << endl;
+	searchArrayElements(arr, arrLength, findNumber);
+	return 0;
+}
+
+--=================================================================================================
+
+solution2:
+
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int checkPositiveNumber(string message)
+{
+
+	cout << message;
+	int number = 0;
+	while (number <= 0)
+	{
+		cin >> number; 
+	}
+	return number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int arrLength)
+{
+
+	for (int i = 0; i < arrLength; i++)
+	{
+
+		arr[i] = randomNumber(1, 100);
+
+	}
+
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i <= arrLength - 1; i++)
+		cout << arr[i] << " ";
+		cout << "\n";
+}
+
+short findNumberPositionInArray(int arr[100], int arrLength, int findNumber)
+{
+
+	for(int i = 1; i <= arrLength + 1; i++)
+	{
+
+		if (arr[i] == findNumber)
+			return i;
+	}
+	return -1;
+}
+
+int main() {
+
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+	int arrLength = checkPositiveNumber("Please Enter The Length of The Array: ");
+	fillArrayWithRandomNumbers(arr, arrLength);
+
+	cout << "\nArray Elements:" << endl;
+	printArray(arr, arrLength);
+
+	int findNumber = checkPositiveNumber("Please Enter a Number You Want To Find Inside The Array: \n");
+	cout << "\nThe Number You Are Looking For is: " << findNumber << endl;
+
+	short numberPosition = findNumberPositionInArray(arr, arrLength, findNumber);
+	if (numberPosition == -1)
+		cout << "The Number is Not Found ):";
+	else
+	{
+		cout << "The Number Found at Position: " << numberPosition << endl;
+		cout << "The Number Found its Order: " << numberPosition + 1 << endl;
+	}
+	return 0;
+}
+
+
+
+
+
+

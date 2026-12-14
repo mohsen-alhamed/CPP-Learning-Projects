@@ -1,0 +1,53 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+int checkPositiveNumber(){
+	
+	int number = 0;
+	while(number <= 0){
+		cout << "please enter a number that is Positive: ";
+		cin >> number;
+	}
+	return number;
+	
+}
+
+bool checkPerfectNumber(int number){
+	
+	int sum = 0;
+	for(int i = 1; i < number; i++){
+		
+		if(number % i == 0){
+			
+			sum = sum + i;
+			
+		}
+		
+	}
+	
+	return number == sum;
+	
+}
+
+void printResult(int number){
+	
+	if(checkPerfectNumber(number)){
+		
+		cout << number << " is Perfect Number.";
+		
+	}
+	else{
+		
+		cout << number << " is Not Perfect Number.";
+		
+	}
+	
+}
+		
+int main(int argc, char** argv){	
+	
+	printResult(checkPositiveNumber());
+	
+}

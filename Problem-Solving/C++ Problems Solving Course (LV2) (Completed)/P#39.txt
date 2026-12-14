@@ -1,0 +1,98 @@
+#include <iostream>
+#include <cstdlib>
+#include <time.h>
+#include <cmath>
+#include <string>
+using namespace std;
+
+enum enPrimeNotPrime
+{
+	prime = 1,
+	notPrime = 2
+};
+
+enPrimeNotPrime checkPrime(int number)
+{
+
+	int M = round(number / 2);
+
+	for (int counter = 2; counter <= M; counter++)
+	{
+		if (number % counter == 0)
+			return enPrimeNotPrime::notPrime;
+	}
+
+	return enPrimeNotPrime::prime;
+}
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+int readNumber(string message)
+{
+	cout << message;
+	int number = 0;
+	cin >> number;
+	return number;
+}
+
+void addArrayElement(int number, int arr[100], int& arrLength)
+{
+	arrLength++;
+	arr[arrLength - 1] = number;
+}
+
+void fillArrayWithRandomNumbers(int arr[100], int& arrLength)
+{
+
+	arrLength = readNumber("Please Enter The Array Length: ");
+
+	for(int i = 0; i < arrLength; i++)
+	{
+		arr[i] = randomNumber(1, 100);
+	}
+}
+
+void copyOnlyPrimeNumbersOfArray(int firstArray[100], int secondArray[100], int firstArrLength, int& secondArrLength2)
+{
+	for (int i = 0; i < firstArrLength; i++)
+	{
+		if (checkPrime(firstArray[i]) == enPrimeNotPrime::prime)
+		{
+			addArrayElement(firstArray[i], secondArray, secondArrLength2);
+		}	
+	}
+}
+
+void printArray(int arr[100], int arrLength)
+{
+	for (int i = 0; i < arrLength; i++)
+		cout << arr[i] << " ";
+	cout << "\n";
+}
+
+int main()
+{
+	int arr[100];
+	int arr2[100];
+	int arrLength = 0;
+	int arrLength2 = 0;
+
+	fillArrayWithRandomNumbers(arr, arrLength);
+
+	cout << "\nArray1 Elements: ";		
+	printArray(arr, arrLength);
+
+	//copy first array to the second array:
+	copyOnlyPrimeNumbersOfArray(arr, arr2, arrLength, arrLength2);
+
+	cout << "\nArray2 Elements: ";
+	printArray(arr2, arrLength2);
+
+	return 0;
+}
+
+
