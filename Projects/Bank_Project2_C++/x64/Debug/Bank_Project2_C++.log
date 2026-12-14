@@ -1,0 +1,7 @@
+﻿  Bank_Project2_C++.cpp
+C:\Users\M7SEN\source\repos\Bank_Project2_C++\Bank_Project2_C++.cpp(147,32): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+C:\Users\M7SEN\source\repos\Bank_Project2_C++\Bank_Project2_C++.cpp(392): warning C4715: 'updateClientByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project2_C++\Bank_Project2_C++.cpp(430): warning C4715: 'depositByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project2_C++\Bank_Project2_C++.cpp(355): warning C4715: 'deleteClientByAccountNumber': not all control paths return a value
+C:\Users\M7SEN\source\repos\Bank_Project2_C++\Bank_Project2_C++.cpp(478): warning C4715: 'withdrawByAccountNumber': not all control paths return a value
+  Bank_Project2_C++.vcxproj -> C:\Users\M7SEN\source\repos\Bank_Project2_C++\x64\Debug\Bank_Project2_C++.exe
