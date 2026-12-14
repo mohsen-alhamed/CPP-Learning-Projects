@@ -1,0 +1,283 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool checkIfDate1LessThanDate2(stDate date1, stDate date2)
+{
+	return  (date1.year < date2.year) ? true : ((date1.year == date2.year) ? (date1.month < date2.month ? true : (date1.month == date2.month ? date1.day < date2.day : false)) : false);
+}
+
+bool checkIfDate2LessThanDate1(stDate date1, stDate date2)
+{
+	return  (date2.year < date1.year) ? true : ((date2.year == date1.year) ? (date2.month < date1.month ? true : (date2.month == date1.month ? date2.day < date1.day : false)) : false);
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.day == numberOfDaysInMonth(date.year, date.month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+stDate increasingDateByOneDay(stDate date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day++;
+	}
+
+	return date;
+}
+
+int getDifferenceInDays(stDate date1, stDate date2, bool includeEndDay = false)
+{
+	int days = 0;
+
+	while (checkIfDate2LessThanDate1(date1, date2))
+	{
+		days--;
+		date2 = increasingDateByOneDay(date2);
+	}
+	return includeEndDay ? --days : days;
+}
+
+int main()
+{
+	stDate date1 = readFullDate();
+	cout << endl;
+	stDate date2 = readFullDate();
+
+	cout << "\nDifference is: "
+		<< getDifferenceInDays(date1, date2) << " Days(s).";
+
+	cout << "\nDifference (Including End Day) is: "
+		<< getDifferenceInDays(date1, date2, true) << " Days(s).";
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+stDate swapDates(stDate& date1, stDate& date2)
+{
+	stDate tempDate;
+
+	tempDate.year = date1.year;
+	tempDate.month = date1.month;
+	tempDate.day = date1.day;
+
+	date1.year = date2.year;
+	date1.month = date2.month;
+	date1.day = date2.day;
+
+	date2.year = tempDate.year;
+	date2.month = tempDate.month;
+	date2.day = tempDate.day;
+
+	return tempDate;
+
+}
+
+bool checkIfDate1LessThanDate2(stDate date1, stDate date2)
+{
+	return  (date1.year < date2.year) ? true : ((date1.year == date2.year) ? (date1.month < date2.month ? true : (date1.month == date2.month ? date1.day < date2.day : false)) : false);
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.day == numberOfDaysInMonth(date.year, date.month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+stDate increasingDateByOneDay(stDate date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day++;
+	}
+
+	return date;
+}
+
+int getDifferenceInDays(stDate date1, stDate date2, bool includeEndDay = false)
+{
+	int days = 0;
+	short swapFlagValue = 1;
+
+	if(!checkIfDate1LessThanDate2(date1, date2))
+	{
+		//Swap Dates:
+		swapDates(date1, date2);
+		swapFlagValue = -1;
+	}
+
+	while(checkIfDate1LessThanDate2(date1, date2))
+	{
+		days++;
+		date1 = increasingDateByOneDay(date1);
+	}
+
+	return includeEndDay ? ++days * swapFlagValue : days * swapFlagValue;
+}
+
+int main()
+{
+	stDate date1 = readFullDate();
+	cout << endl;
+	stDate date2 = readFullDate();
+
+	cout << "\nDifference is: "
+		<< getDifferenceInDays(date1, date2) << " Days(s).";
+
+	cout << "\nDifference (Including End Day) is: "
+		<< getDifferenceInDays(date1, date2, true) << " Days(s).";
+
+	return 0;
+}

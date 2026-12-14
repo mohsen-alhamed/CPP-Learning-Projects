@@ -1,0 +1,131 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stbirthDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+short calculateDateOrder(stbirthDate birthDate)
+{
+	short a, y, m;
+
+	a = (14 - birthDate.month) / 12;
+	y = birthDate.year - a;
+	m = birthDate.month + (12 * a) - 2;
+
+	return (birthDate.day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
+}
+
+void readAndPrintBirthDate()
+{
+	stbirthDate birthDate;
+
+	cout << "Please Enter a Year?:";
+	birthDate.year = enterNumber();
+
+	cout << "\nPlease Enter a Month?:";
+	birthDate.month = enterNumber();
+
+	cout << "\nPlease Enter a Day?:";
+	birthDate.day = enterNumber();
+
+	cout << "\n\nDate       :" << birthDate.day << "/" << birthDate.month << "/" << birthDate.year;
+	cout << "\nDay Order  :" << calculateDateOrder(birthDate);
+
+	string daysOfWeek[7] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
+
+	cout << "\nDay Name   :" << daysOfWeek[calculateDateOrder(birthDate)];
+	
+}
+
+
+int main()
+{
+	readAndPrintBirthDate();
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+short calculateDayOrder(short year, short month, short day)
+{
+	short a, y, m;
+
+	a = (14 - month) / 12;
+	y = year - a;
+	m = month + (12 * a) - 2;
+
+	return (day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
+}
+
+string dayShortName(short dayOfWeekOrder)
+{
+	string daysOfWeek[7] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
+
+	return daysOfWeek[dayOfWeekOrder];
+}
+
+void readAndPrintBirthDate()
+{
+
+	cout << "Please Enter a Year?:";
+	short year = enterNumber();
+
+	cout << "\nPlease Enter a Month?:";
+	short month = enterNumber();
+
+	cout << "\nPlease Enter a Day?:";
+	short day = enterNumber();
+
+	cout << "\n\nDate       :" << day << "/" << month << "/" << year;
+	cout << "\nDay Order  :" << calculateDayOrder(year, month, day);
+	cout << "\nDay Name   :" << dayShortName(calculateDayOrder(year, month, day));
+	
+}
+
+
+int main()
+{
+	readAndPrintBirthDate();
+	
+	return 0;
+}

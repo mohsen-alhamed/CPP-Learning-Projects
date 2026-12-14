@@ -1,0 +1,135 @@
+My Solution: 
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber(string message)
+{
+	short number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	bool leapYear = leapYearCheck(year);
+	return (month == 2 && leapYear == true ? 29 : (month == 2 && leapYear == false ? 28 : (month == 4 || month == 6 || month == 9 || month == 11 ? 30 : 31)));
+	
+}
+
+short numberOfHoursInMonth(short year, short month)
+{
+	return numberOfDaysInMonth(year, month) * 24;
+}
+
+int numberOfMinutesInMonth(short year, short month)
+{
+	return numberOfHoursInMonth(year, month) * 60;
+}
+
+int numberOfSecondsInMonth(short year, short month)
+{
+	return numberOfMinutesInMonth(year, month) * 60;
+}
+
+void printMonthInformation(short year, short month)
+{
+	cout << "\nNumber of Days in Month    [" << month << "] is " << numberOfDaysInMonth(year, month) << endl;
+	cout << "Number of Hours in Month     [" << month << "] is " << numberOfHoursInMonth(year, month) << endl;
+	cout << "Number of Minutes in Month   [" << month << "] is " << numberOfMinutesInMonth(year, month) << endl;
+	cout << "Number of Seconds in Month   [" << month << "] is " << numberOfSecondsInMonth(year, month) << endl;
+}
+
+int main()
+{
+	short year = enterNumber("Enter a Year:");
+	short month = enterNumber("Enter a Month to get the number of [days, Hours, Minutes, Seconds] From it:");
+	printMonthInformation(year, month);
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solutoin:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber(string message)
+{
+	short number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+	
+}
+
+short numberOfHoursInMonth(short year, short month)
+{
+	return numberOfDaysInMonth(year, month) * 24;
+}
+
+int numberOfMinutesInMonth(short year, short month)
+{
+	return numberOfHoursInMonth(year, month) * 60;
+}
+
+int numberOfSecondsInMonth(short year, short month)
+{
+	return numberOfMinutesInMonth(year, month) * 60;
+}
+
+void printMonthInformation(short year, short month)
+{
+	cout << "\nNumber of Days in Month    [" << month << "] is " << numberOfDaysInMonth(year, month) << endl;
+	cout << "Number of Hours in Month     [" << month << "] is " << numberOfHoursInMonth(year, month) << endl;
+	cout << "Number of Minutes in Month   [" << month << "] is " << numberOfMinutesInMonth(year, month) << endl;
+	cout << "Number of Seconds in Month   [" << month << "] is " << numberOfSecondsInMonth(year, month) << endl;
+}
+
+int main()
+{
+	short year = enterNumber("Enter a Year:");
+	short month = enterNumber("Enter a Month to get the number of [days, Hours, Minutes, Seconds] From it:");
+	printMonthInformation(year, month);
+	
+	return 0;
+}

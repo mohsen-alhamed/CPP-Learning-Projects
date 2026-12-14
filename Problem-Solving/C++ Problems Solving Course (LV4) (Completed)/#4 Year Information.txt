@@ -1,0 +1,61 @@
+My/Abu-Hadhoud Solutoin:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterYear(string message)
+{
+	short year;
+	cout << message;
+	cin >> year;
+	return year;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInYear(short year)
+{
+	return leapYearCheck(year) ? 366 : 365;
+}
+
+short numberOfHoursInYear(short year)
+{
+	return numberOfDaysInYear(year) * 24;
+}
+
+int numberOfMinutesInYear(short year)
+{
+	return numberOfHoursInYear(year) * 60;
+}
+
+int numberOfSecondsInYear(short year)
+{
+	return numberOfMinutesInYear(year) * 60;
+}
+
+void printYearInformation(short year)
+{
+	cout << "\nNumber of Days in Year    [" << year << "] is " << numberOfDaysInYear(year) << endl;
+	cout << "Number of Hours in Year     [" << year << "] is " << numberOfHoursInYear(year) << endl;
+	cout << "Number of Minutes in Year   [" << year << "] is " << numberOfMinutesInYear(year) << endl;
+	cout << "Number of Seconds in Year   [" << year << "] is " << numberOfSecondsInYear(year) << endl;
+}
+
+int main()
+{
+	short year = enterYear("Enter a Year to get the number of [days, Hours, Minutes, Seconds] From it:");
+	printYearInformation(year);
+	
+	return 0;
+}

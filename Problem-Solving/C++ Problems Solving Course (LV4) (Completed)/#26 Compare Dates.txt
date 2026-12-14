@@ -1,0 +1,93 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+enum enDateCompare { before = -1, equal = 0, after = 1 };
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool IsDate1BeforeDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.year < Date2.year) ? true : ((Date1.year ==
+		Date2.year) ? (Date1.month < Date2.month ? true : (Date1.month ==
+			Date2.month ? Date1.day < Date2.day : false)) : false);
+}
+bool IsDate1EqualDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.year == Date2.year) ? ((Date1.month ==
+		Date2.month) ? ((Date1.day == Date2.day) ? true : false) : false)
+		: false;
+}
+bool IsDate1AfterDate2(stDate Date1, stDate Date2)
+{
+	return (!IsDate1BeforeDate2(Date1, Date2) &&
+		!IsDate1EqualDate2(Date1, Date2));
+}
+
+
+enDateCompare compareDates(stDate date1, stDate date2)
+{
+	if (IsDate1BeforeDate2)
+		return enDateCompare::before;
+
+	if (IsDate1EqualDate2)
+		return enDateCompare::equal;
+
+	/*if (isDate1AfterDate2)
+		return enDateCompare::after;*/
+
+	return enDateCompare::after;
+
+}
+
+int main()
+{
+
+	cout << "Please Enter Date1:\n";
+	stDate date1 = readFullDate();
+
+	cout << "\nPlease Enter Date2:\n";
+	stDate date2 = readFullDate();
+
+	cout << "Compare Result = " << compareDates(date1, date2);
+
+	return 0;
+}

@@ -1,0 +1,196 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	bool leapYear = leapYearCheck(year);
+	return (month == 2 && leapYear == true ? 29 : (month == 2 && leapYear == false ? 28 : (month == 4 || month == 6 || month == 9 || month == 11 ? 30 : 31)));
+
+}
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short totalDays = 0;
+
+	for(int i = 1; i <= month - 1; i++) 
+	{
+		totalDays += numberOfDaysInMonth(year, i);
+	}
+	
+	totalDays += day;
+	return totalDays;
+}
+
+void dateFromDayOrderinYear(short totalDays, short year)
+{
+	short daysCount = 0;
+	short day = 0;
+	short month = 0;
+
+	for (int i = 1; i <= 12; i++)
+	{
+		short numberOfDays = numberOfDaysInMonth(year, i);
+
+		for (int j = 1; j <= numberOfDays; j++)
+		{
+			if(daysCount == totalDays)
+			{
+				cout << "\nDate For [" << totalDays << "] is: " << j - 1 << "/" << i << "/" << year;
+			}
+			daysCount++;
+		}
+	}
+}
+
+int main()
+{
+	cout << "Please Enter a Year: ";
+	short year = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	short month = enterNumber();
+
+	cout << "Please Enter a Day: ";
+	short day = enterNumber();
+
+	short totalDays = numberOfDaysFromTheBeginingOfYear(year, month, day);
+
+	cout << "\nNumber of Days From The Begining of The Year is " << totalDays << endl;
+
+	dateFromDayOrderinYear(totalDays, year);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short totalDays = 0;
+
+	for(int i = 1; i <= month - 1; i++) 
+	{
+		totalDays += numberOfDaysInMonth(year, i);
+	}
+	
+	totalDays += day;
+	return totalDays;
+}
+
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+stDate getDateFromDayOrderInYear(short dateOrderInYear, short year)
+{
+	stDate date;
+	short remainingDays = dateOrderInYear;
+	short monthDays = 0;
+
+	date.year = year;
+	date.month = 1;
+
+	while(true)
+	{
+		monthDays = numberOfDaysInMonth(year, date.month);
+
+		if(remainingDays > monthDays)
+		{
+			remainingDays -= monthDays;
+			date.month++;
+		}
+		else
+		{
+			date.day = remainingDays;
+			break;
+		}
+	}
+
+	return date;
+}
+
+int main()
+{
+	cout << "Please Enter a Year: ";
+	short year = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	short month = enterNumber();
+
+	cout << "Please Enter a Day: ";
+	short day = enterNumber();
+
+	short totalDays = numberOfDaysFromTheBeginingOfYear(year, month, day);
+	cout << "\nNumber of Days From The Begining of The Year is " << totalDays << endl;
+
+	stDate date;
+	date = getDateFromDayOrderInYear(totalDays, year);
+	cout << "Date for [" << totalDays << "] is: ";
+	cout << date.day << "/" << date.month << "/" << date.year;
+
+	return 0;
+}
+

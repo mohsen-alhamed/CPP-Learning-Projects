@@ -1,0 +1,371 @@
+My Solution(1):
+#include <iostream>
+using namespace std;
+
+struct stDate
+{
+	short Year;
+	short Month;
+	short Day;
+};
+
+struct stPeriod
+{
+	stDate StartDate;
+	stDate EndDate;
+};
+
+short ReadDay()
+{
+	short Day;
+	cout << "\nPlease enter a Day? ";
+	cin >> Day;
+	return Day;
+}
+
+short ReadMonth()
+{
+	short Month;
+	cout << "Please enter a Month? ";
+	cin >> Month;
+	return Month;
+}
+
+short ReadYear()
+{
+	short Year;
+	cout << "Please enter a Year? ";
+	cin >> Year;
+	return Year;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool IsDate1BeforeDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year < Date2.Year) ? true : ((Date1.Year ==
+		Date2.Year) ? (Date1.Month < Date2.Month ? true : (Date1.Month ==
+			Date2.Month ? Date1.Day < Date2.Day : false)) : false);
+}
+bool IsDate1EqualDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year == Date2.Year) ? ((Date1.Month ==
+		Date2.Month) ? ((Date1.Day == Date2.Day) ? true : false) : false)
+		: false;
+}
+bool IsDate1AfterDate2(stDate Date1, stDate Date2)
+{
+	return (!IsDate1BeforeDate2(Date1, Date2) &&
+		!IsDate1EqualDate2(Date1, Date2));
+}
+
+bool isDateWithenThePeriod(stPeriod period, stDate date)
+{
+	if (IsDate1BeforeDate2(date, period.StartDate))
+		return false;
+	else if (IsDate1AfterDate2(date, period.EndDate))
+		return false;
+	else
+		return true;
+}
+
+stDate ReadFullDate()
+{
+	stDate Date;
+	Date.Day = ReadDay();
+	Date.Month = ReadMonth();
+	Date.Year = ReadYear();
+	return Date;
+}
+
+stPeriod ReadPeriod()
+{
+	stPeriod Period;
+	cout << "\nEnter Start Date:\n";
+	Period.StartDate = ReadFullDate();
+	cout << "\nEnter End Date:\n";
+	Period.EndDate = ReadFullDate();
+	return Period;
+}
+
+int main()
+{
+	cout << "\nEnter Period:";
+	stPeriod Period = ReadPeriod();
+
+	cout << "\nEnter Date to Check:\n";
+	stDate Date = ReadFullDate();
+
+	if (isDateWithenThePeriod(Period, Date))
+		cout << "\nYes, Date is withen the period.";
+	else
+		cout << "\nNo, Date is not withen the period.";
+
+	system("pause>0");
+	return 0;
+}
+---------------------------------------------------------------------------------------------------
+My Solution(2):
+#include <iostream>
+using namespace std;
+
+struct stDate
+{
+	short Year;
+	short Month;
+	short Day;
+};
+
+struct stPeriod
+{
+	stDate StartDate;
+	stDate EndDate;
+};
+
+short ReadDay()
+{
+	short Day;
+	cout << "\nPlease enter a Day? ";
+	cin >> Day;
+	return Day;
+}
+
+short ReadMonth()
+{
+	short Month;
+	cout << "Please enter a Month? ";
+	cin >> Month;
+	return Month;
+}
+
+short ReadYear()
+{
+	short Year;
+	cout << "Please enter a Year? ";
+	cin >> Year;
+	return Year;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool IsDate1BeforeDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year < Date2.Year) ? true : ((Date1.Year ==
+		Date2.Year) ? (Date1.Month < Date2.Month ? true : (Date1.Month ==
+			Date2.Month ? Date1.Day < Date2.Day : false)) : false);
+}
+bool IsDate1EqualDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year == Date2.Year) ? ((Date1.Month ==
+		Date2.Month) ? ((Date1.Day == Date2.Day) ? true : false) : false)
+		: false;
+}
+bool IsDate1AfterDate2(stDate Date1, stDate Date2)
+{
+	return (!IsDate1BeforeDate2(Date1, Date2) &&
+		!IsDate1EqualDate2(Date1, Date2));
+}
+
+bool isDateWithenThePeriod(stPeriod period, stDate date)
+{
+	if (IsDate1BeforeDate2(date, period.StartDate) || (IsDate1AfterDate2(date, period.EndDate)))
+		return false;
+	else
+		return true;
+}
+
+stDate ReadFullDate()
+{
+	stDate Date;
+	Date.Day = ReadDay();
+	Date.Month = ReadMonth();
+	Date.Year = ReadYear();
+	return Date;
+}
+
+stPeriod ReadPeriod()
+{
+	stPeriod Period;
+	cout << "\nEnter Start Date:\n";
+	Period.StartDate = ReadFullDate();
+	cout << "\nEnter End Date:\n";
+	Period.EndDate = ReadFullDate();
+	return Period;
+}
+
+int main()
+{
+	cout << "\nEnter Period:";
+	stPeriod Period = ReadPeriod();
+
+	cout << "\nEnter Date to Check:\n";
+	stDate Date = ReadFullDate();
+
+	if (isDateWithenThePeriod(Period, Date))
+		cout << "\nYes, Date is withen the period.";
+	else
+		cout << "\nNo, Date is not withen the period.";
+
+	system("pause>0");
+	return 0;
+}
+---------------------------------------------------------------------------------------------------
+Abu-Hadhoud Solution:
+#include <iostream>
+using namespace std;
+
+struct stDate
+{
+	short Year;
+	short Month;
+	short Day;
+};
+
+struct stPeriod
+{
+	stDate StartDate;
+	stDate EndDate;
+};
+
+enum enDateCompare { before = -1, equal = 0, after = 1 };
+
+short ReadDay()
+{
+	short Day;
+	cout << "\nPlease enter a Day? ";
+	cin >> Day;
+	return Day;
+}
+
+short ReadMonth()
+{
+	short Month;
+	cout << "Please enter a Month? ";
+	cin >> Month;
+	return Month;
+}
+
+short ReadYear()
+{
+	short Year;
+	cout << "Please enter a Year? ";
+	cin >> Year;
+	return Year;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool IsDate1BeforeDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year < Date2.Year) ? true : ((Date1.Year ==
+		Date2.Year) ? (Date1.Month < Date2.Month ? true : (Date1.Month ==
+			Date2.Month ? Date1.Day < Date2.Day : false)) : false);
+}
+bool IsDate1EqualDate2(stDate Date1, stDate Date2)
+{
+	return (Date1.Year == Date2.Year) ? ((Date1.Month ==
+		Date2.Month) ? ((Date1.Day == Date2.Day) ? true : false) : false)
+		: false;
+}
+bool IsDate1AfterDate2(stDate Date1, stDate Date2)
+{
+	return (!IsDate1BeforeDate2(Date1, Date2) &&
+		!IsDate1EqualDate2(Date1, Date2));
+}
+
+enDateCompare compareDates(stDate date1, stDate date2)
+{
+	if (IsDate1BeforeDate2)
+		return enDateCompare::before;
+
+	if (IsDate1EqualDate2)
+		return enDateCompare::equal;
+
+	/*if (isDate1AfterDate2)
+		return enDateCompare::after;*/
+
+	return enDateCompare::after;
+
+}
+
+bool isDateWithenThePeriod(stPeriod period, stDate date)
+{
+	return !(compareDates(date, period.StartDate) == enDateCompare::before)
+			||
+			compareDates(date, period.EndDate) == enDateCompare::after;
+}
+
+stDate ReadFullDate()
+{
+	stDate Date;
+	Date.Day = ReadDay();
+	Date.Month = ReadMonth();
+	Date.Year = ReadYear();
+	return Date;
+}
+
+stPeriod ReadPeriod()
+{
+	stPeriod Period;
+	cout << "\nEnter Start Date:\n";
+	Period.StartDate = ReadFullDate();
+	cout << "\nEnter End Date:\n";
+	Period.EndDate = ReadFullDate();
+	return Period;
+}
+
+int main()
+{
+	cout << "\nEnter Period:";
+	stPeriod Period = ReadPeriod();
+
+	cout << "\nEnter Date to Check:\n";
+	stDate Date = ReadFullDate();
+
+	if (isDateWithenThePeriod(Period, Date))
+		cout << "\nYes, Date is withen the period.";
+	else
+		cout << "\nNo, Date is not withen the period.";
+
+	system("pause>0");
+	return 0;
+}

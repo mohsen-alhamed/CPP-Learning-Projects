@@ -1,0 +1,202 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+void dateAfterAddingOneDay(stDate date)
+{
+	short totalDaysOfMonth = numberOfDaysInMonth(date.year, date.month); // month 12 ----> 31 days
+
+	date.day++; //31
+
+	if(date.day > totalDaysOfMonth)
+	{
+		date.day = 1;
+	}
+
+	if(date.day == 1)
+	{
+		date.month++;		
+	}
+
+	if(date.month == 13)
+	{
+		date.month = 1;
+	}
+
+	if(date.month == 1 && date.day == 1)
+	{
+		date.year++;
+	}
+
+	cout << "Date After Adding One Day is: " << date.day << "/" << date.month << "/" << date.year;
+
+}
+
+int main()
+{
+	stDate date = readFullDate();
+	
+	dateAfterAddingOneDay(date);
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.day == numberOfDaysInMonth(date.year, date.month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+stDate increasingDateByOneDay(stDate date)
+{
+	if(lastDayInMonth(date))
+	{
+		if(lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day++;
+	}
+
+	return date;
+}
+
+int main()
+{
+	stDate date = readFullDate();
+	
+	increasingDateByOneDay(date);
+
+	cout << "\nDate After Adding One Day is: "
+		<< date.day << "/" << date.month << "/" << date.year;
+	
+	return 0;
+}

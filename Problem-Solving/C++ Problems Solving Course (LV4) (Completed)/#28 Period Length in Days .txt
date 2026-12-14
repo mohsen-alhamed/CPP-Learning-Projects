@@ -1,0 +1,145 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+using namespace std;
+
+struct stDate
+{
+	short Year;
+	short Month;
+	short Day;
+};
+
+struct stPeriod
+{
+	stDate StartDate;
+	stDate EndDate;
+};
+
+short ReadDay()
+{
+	short Day;
+	cout << "\nPlease enter a Day? ";
+	cin >> Day;
+	return Day;
+}
+
+short ReadMonth()
+{
+	short Month;
+	cout << "Please enter a Month? ";
+	cin >> Month;
+	return Month;
+}
+
+short ReadYear()
+{
+	short Year;
+	cout << "Please enter a Year? ";
+	cin >> Year;
+	return Year;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool checkIfDate1LessThanDate2(stDate date1, stDate date2)
+{
+	return  (date1.Year < date2.Year) ? true : ((date1.Year == date2.Year) ? (date1.Month < date2.Month ? true : (date1.Month == date2.Month ? date1.Day < date2.Day : false)) : false);
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.Day == numberOfDaysInMonth(date.Year, date.Month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+stDate increasingDateByOneDay(stDate date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.Month))
+		{
+			date.Month = 1;
+			date.Day = 1;
+			date.Year++;
+		}
+		else
+		{
+			date.Day = 1;
+			date.Month++;
+		}
+	}
+	else
+	{
+		date.Day++;
+	}
+
+	return date;
+}
+
+int getDifferenceInDays(stDate date1, stDate date2, bool includeEndDay = false)
+{
+	int days = 0;
+
+	while (checkIfDate1LessThanDate2(date1, date2))
+	{
+		days++;
+		date1 = increasingDateByOneDay(date1);
+	}
+	return includeEndDay ? ++days : days;
+}
+
+int PeriodLengthInDays(stPeriod Period, bool IncludeEndDate = false)
+{
+	return getDifferenceInDays(Period.StartDate, Period.EndDate, IncludeEndDate);
+}
+
+stDate ReadFullDate()
+{
+	stDate Date;
+	Date.Day = ReadDay();
+	Date.Month = ReadMonth();
+	Date.Year = ReadYear();
+	return Date;
+}
+
+stPeriod ReadPeriod()
+{
+	stPeriod Period;
+	cout << "\nEnter Start Date:\n";
+	Period.StartDate = ReadFullDate();
+	cout << "\nEnter End Date:\n";
+	Period.EndDate = ReadFullDate();
+	return Period;
+}
+
+int main()
+{
+	cout << "\nEnter Period 1:";
+	stPeriod Period1 = ReadPeriod();
+
+	cout << "\n Difference is: "
+		<< PeriodLengthInDays(Period1) << " Days(s).";
+
+	cout << "\n Difference (Including End Day) is: "
+		<< PeriodLengthInDays(Period1, true) << " Days(s).";
+
+	system("pause>0");
+	return 0;
+}

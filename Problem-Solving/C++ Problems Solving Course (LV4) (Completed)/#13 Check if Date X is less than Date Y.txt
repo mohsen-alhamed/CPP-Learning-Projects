@@ -1,0 +1,146 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a Day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a Year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+void checkIfDate1LessThanDate2(stDate date1 , stDate date2)
+{
+
+	if (date1.year < date2.year)
+	{
+		cout << "Yes, Date1 Less Than Date2";
+	}
+	else if(date1.year == date2.year && date1.month < date2.month)
+	{
+		cout << "Yes, Date1 Less Than Date2";
+	}
+	else if (date1.year == date2.year && date1.month == date2.month && date1.day < date2.day)
+	{
+		cout << "Yes, Date1 Less Than Date2";
+	}
+	else if (date1.year == date2.year && date1.month == date2.month && date1.day == date2.day)
+	{
+		cout << "No, Date1 is The Same as Date2";
+	}
+	else
+	{
+		cout << "No, Date1 More Than Date2";
+	}
+}
+
+int main()
+{
+	stDate date1 = readFullDate();
+	cout << endl;
+	stDate date2 = readFullDate();
+	cout << endl;
+	checkIfDate1LessThanDate2(date1, date2);
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool checkIfDate1LessThanDate2(stDate date1 , stDate date2)
+{
+	return  (date1.year < date2.year) ? true : ((date1.year == date2.year) ? (date1.month < date2.month ? true : (date1.month == date2.month ? date1.day < date2.day : false)) : false);
+}
+
+int main()
+{
+	stDate date1 = readFullDate();
+	cout << endl;
+	stDate date2 = readFullDate();
+
+	if (checkIfDate1LessThanDate2(date1, date2))
+	{
+		cout << "\nYes, Date1 Less Than Date2.";
+	}
+	else
+	{
+		cout << "\nNo, Date1 Less Than Date2.";
+	}
+
+	return 0;
+}

@@ -1,0 +1,165 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber(string message)
+{
+	short number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	year = leapYearCheck(year) ? 366 : 365;
+
+	if(year == 366)
+	{
+		if (month == 2)
+			return 29;
+		else if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)
+			return 31;
+		else if (month == 4 || month == 6 || month == 9 || month == 11)
+			return 30;
+		else
+			return 0;	
+	}
+	else if(365)
+	{
+		if (month == 2)
+			return 28;
+		else if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)
+			return 31;
+		else if (month == 4 || month == 6 || month == 9 || month == 11)
+			return 30;
+		else
+			return 0;
+	}	
+}
+
+short numberOfHoursInMonth(short year, short month)
+{
+	return numberOfDaysInMonth(year, month) * 24;
+}
+
+int numberOfMinutesInMonth(short year, short month)
+{
+	return numberOfHoursInMonth(year, month) * 60;
+}
+
+int numberOfSecondsInMonth(short year, short month)
+{
+	return numberOfMinutesInMonth(year, month) * 60;
+}
+
+void printMonthInformation(short year, short month)
+{
+	cout << "\nNumber of Days in Month    [" << month << "] is " << numberOfDaysInMonth(year, month) << endl;
+	cout << "Number of Hours in Month     [" << month << "] is " << numberOfHoursInMonth(year, month) << endl;
+	cout << "Number of Minutes in Month   [" << month << "] is " << numberOfMinutesInMonth(year, month) << endl;
+	cout << "Number of Seconds in Month   [" << month << "] is " << numberOfSecondsInMonth(year, month) << endl;
+}
+
+int main()
+{
+	short year = enterNumber("Enter a Year:");
+	short month = enterNumber("Enter a Month to get the number of [days, Hours, Minutes, Seconds] From it:");
+	printMonthInformation(year, month);
+	
+	return 0;
+}
+
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber(string message)
+{
+	short number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	if (month == 2)
+	{
+		return leapYearCheck(year) ? 29 : 28;
+	}
+		
+	short arr31Days[7] = {1, 3, 5 ,7 ,8, 10, 12};
+
+	for(short i = 0; i < 7; i++)
+	{
+		if (arr31Days[i] == month)
+			return 31;
+	}
+
+	return 30;
+}
+
+short numberOfHoursInMonth(short year, short month)
+{
+	return numberOfDaysInMonth(year, month) * 24;
+}
+
+int numberOfMinutesInMonth(short year, short month)
+{
+	return numberOfHoursInMonth(year, month) * 60;
+}
+
+int numberOfSecondsInMonth(short year, short month)
+{
+	return numberOfMinutesInMonth(year, month) * 60;
+}
+
+void printMonthInformation(short year, short month)
+{
+	cout << "\nNumber of Days in Month    [" << month << "] is " << numberOfDaysInMonth(year, month) << endl;
+	cout << "Number of Hours in Month     [" << month << "] is " << numberOfHoursInMonth(year, month) << endl;
+	cout << "Number of Minutes in Month   [" << month << "] is " << numberOfMinutesInMonth(year, month) << endl;
+	cout << "Number of Seconds in Month   [" << month << "] is " << numberOfSecondsInMonth(year, month) << endl;
+}
+
+int main()
+{
+	short year = enterNumber("Enter a Year:");
+	short month = enterNumber("Enter a Month to get the number of [days, Hours, Minutes, Seconds] From it:");
+	printMonthInformation(year, month);
+	
+	return 0;
+}

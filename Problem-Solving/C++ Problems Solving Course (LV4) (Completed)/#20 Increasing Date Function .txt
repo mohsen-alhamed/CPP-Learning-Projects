@@ -1,0 +1,679 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.day == numberOfDaysInMonth(date.year, date.month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short totalDays = 0;
+
+	for (int i = 1; i <= month - 1; i++)
+	{
+		totalDays += numberOfDaysInMonth(year, i);
+	}
+
+	totalDays += day;
+	return totalDays;
+}
+
+stDate increasingDateByOneDay(stDate &date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day++;
+	}
+
+	return date;
+}
+
+stDate increasingDateByTenDay(stDate& date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day += 10;
+	}
+
+	return date;
+}
+
+stDate increasingDateByWeekDay(stDate& date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day += 7;
+	}
+
+	return date;
+}
+
+stDate increaseDateByTenWeeks(stDate &date, short weeks = (7 * 10))
+{
+	short remainingDays = weeks + numberOfDaysFromTheBeginingOfYear(date.year, date.month, date.day);
+	short monthDays = 0;
+
+	date.month = 1;
+
+	while (true)
+	{
+		monthDays = numberOfDaysInMonth(date.year, date.month);
+
+		if (remainingDays > monthDays)
+		{
+			remainingDays -= monthDays;
+			date.month++;
+
+			if (date.month > 12)
+			{
+				date.month = 1;
+				date.year++;
+			}
+		}
+		else
+		{
+			date.day = remainingDays;
+			break;
+		}
+	}
+	return date;
+}
+
+stDate increaseDateByOneMonth(stDate &date)
+{
+	short totalDaysInMonths = 0;
+	
+	totalDaysInMonths += numberOfDaysInMonth(date.year, date.month);
+	
+	short remainingDays = totalDaysInMonths + numberOfDaysFromTheBeginingOfYear(date.year, date.month, date.day);
+	short monthDays = 0;
+
+	date.month = 1;
+
+	while (true)
+	{
+		monthDays = numberOfDaysInMonth(date.year, date.month);
+
+		if (remainingDays > monthDays)
+		{
+			remainingDays -= monthDays;
+			date.month++;
+
+			if (date.month > 12)
+			{
+				date.month = 1;
+				date.year++;
+			}
+		}
+		else
+		{
+			date.day = remainingDays;
+			break;
+		}
+	}
+	return date;
+}
+
+stDate increaseDateByFiveMonths(stDate &date)
+{
+
+	short totalDaysInMonth = 0;
+
+	for (int i = date.month; i < date.month + 5; i++)
+	{
+		totalDaysInMonth += numberOfDaysInMonth(date.year, i);
+	}
+
+	short remainingDays = totalDaysInMonth + numberOfDaysFromTheBeginingOfYear(date.year, date.month, date.day);
+	short monthDays = 0;
+
+	date.month = 1;
+
+	while (true)
+	{
+		monthDays = numberOfDaysInMonth(date.year, date.month);
+
+		if (remainingDays > monthDays)
+		{
+			remainingDays -= monthDays;
+			date.month++;
+
+			if (date.month > 12)
+			{
+				date.month = 1;
+				date.year++;
+			}
+		}
+		else
+		{
+			date.day = remainingDays;
+			break;
+		}
+	}
+	return date;
+}
+
+stDate increaseDateByOneYear(stDate &date)
+{
+	date.year++;
+
+	return date;
+}
+
+stDate increaseDateByTenYears(stDate &date)
+{
+	date.year += 10;
+
+	return date;
+}
+
+stDate increaseDateByOneDecade(stDate& date)
+{
+	date.year += (10 * 1);
+
+	return date;
+}
+
+stDate increaseDateByTenDecades(stDate& date)
+{
+	date.year += (10 * 10);
+
+	return date;
+}
+
+stDate increaseDateByOneCentury(stDate& date)
+{
+	date.year += (100 * 1);
+	return date;
+}
+
+stDate increaseDateByOneMillennium(stDate& date)
+{
+	date.year += (1000 * 1);
+	return date;
+}
+
+void IncreaseDateFunctions(stDate date)
+{
+	for(int i = 1; i <= 14; i++)
+	{
+		if (i == 1)
+		{
+			increasingDateByOneDay(date);
+			cout << 1 - 1 << i << " - Adding One Day is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 2)
+		{
+			increasingDateByTenDay(date);
+			cout << 1 - 1 << i << " - Adding Ten Days is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 3)
+		{
+			increasingDateByWeekDay(date);
+			cout << 1 - 1 << i << " - Adding One Week is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 4)
+		{
+			increaseDateByTenWeeks(date);
+			cout << 1 - 1 << i << " - Adding Ten Weeks is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 5)
+		{
+			increaseDateByOneMonth(date);
+			cout << 1 - 1 << i << " - Adding One Month is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 6)
+		{
+			increaseDateByFiveMonths(date);
+			cout << 1 - 1 << i << " - Adding Five Months is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 7)
+		{
+			increaseDateByOneYear(date);
+			cout << 1 - 1 << i << " - Adding One Year is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 8)
+		{
+			increaseDateByTenYears(date);
+			cout << 1 - 1 << i << " - Adding Ten Years is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 9)
+		{
+			increaseDateByOneDecade(date);
+			cout << 1 - 1 << i << " - Adding One Decade is: " << date.day << "/" << date.month << "/" << date.year << endl;
+
+		}
+		else if (i == 10)
+		{
+			increaseDateByTenDecades(date);
+			cout << 1 - 1 << i << " - Adding Ten Decades is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 11)
+		{
+			increaseDateByOneCentury(date);
+			cout << 1 - 1 << i << " - Adding One Century is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 12)
+		{
+			increaseDateByOneMillennium(date);
+			cout << 1 - 1 << i << " - Adding One Millennium is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+	}
+}
+
+int main()
+{
+	stDate date = readFullDate();
+
+	IncreaseDateFunctions(date);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct stDate
+{
+	short year;
+	short month;
+	short day;
+};
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+stDate readFullDate()
+{
+	stDate date;
+
+	cout << "Please Enter a day: ";
+	date.day = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	date.month = enterNumber();
+
+	cout << "Please Enter a year: ";
+	date.year = enterNumber();
+
+	return date;
+
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	short days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	return (month == 2) ? (leapYearCheck(year) ? 29 : 28) : days[month - 1];
+
+}
+
+bool lastDayInMonth(stDate date)
+{
+	return (date.day == numberOfDaysInMonth(date.year, date.month));
+}
+
+bool lastMonthInYear(short month)
+{
+	return (month == 12);
+}
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short totalDays = 0;
+
+	for (int i = 1; i <= month - 1; i++)
+	{
+		totalDays += numberOfDaysInMonth(year, i);
+	}
+
+	totalDays += day;
+	return totalDays;
+}
+
+stDate increasingDateByOneDay(stDate &date)
+{
+	if (lastDayInMonth(date))
+	{
+		if (lastMonthInYear(date.month))
+		{
+			date.month = 1;
+			date.day = 1;
+			date.year++;
+		}
+		else
+		{
+			date.day = 1;
+			date.month++;
+		}
+	}
+	else
+	{
+		date.day++;
+	}
+
+	return date;
+}
+
+stDate increasingDateByXDays(short days, stDate &date)
+{
+	for(short i = 1; i <= days; i++)
+	{
+		date = increasingDateByOneDay(date);
+	}
+
+	return date;
+}
+
+stDate increasingDateByOneWeek(stDate &date)
+{
+	for (short i = 1; i <= 7; i++)
+	{
+		date = increasingDateByOneDay(date);
+	}
+
+	return date;
+}
+
+stDate increaseDateByXWeeks(short weeks ,stDate &date)
+{
+	for (short i = 1; i <= weeks ; i++)
+	{
+		date = increasingDateByOneWeek(date);
+	}
+	
+	return date;
+}
+
+stDate increaseDateByOneMonth(stDate &date)
+{
+	if(date.month == 12)
+	{
+		date.month = 1;
+		date.year++;
+	}
+	else
+	{
+		date.month++;
+	}
+
+	short numberOfDaysInCurrentMonth = numberOfDaysInMonth(date.month, date.year);
+	if(date.day > numberOfDaysInCurrentMonth)
+	{
+		date.day = numberOfDaysInCurrentMonth;
+	}
+
+	return date;
+	
+}
+
+stDate increaseDateByXMonths(short months ,stDate &date)
+{
+	for (short i = 1; i <= months; i++)
+	{
+		date = increaseDateByOneMonth(date);
+	}
+
+	return date;
+}
+
+stDate increaseDateByOneYear(stDate &date)
+{
+	date.year++;
+	return date;
+}
+
+stDate increaseDateByXYears(short years ,stDate &date)
+{
+	for (short i = 1; i <= years; i++)
+	{
+		date = increaseDateByOneYear(date);
+	}
+
+	return date;
+}
+
+stDate increaseDateByXYearsFaster(short years, stDate &date)
+{
+	date.year += years;
+
+	return date;
+}
+
+stDate increaseDateByOneDecade(stDate &date)
+{
+	date.year += 10 ;
+
+	return date;
+}
+
+stDate increaseDateByXDecades(short decades ,stDate &date)
+{
+	for (short i = 1; i <= decades * 10 ; i++)
+	{
+		date = increaseDateByOneYear(date);
+	}
+
+	return date;
+}
+
+stDate increaseDateByXDecadesFaster(short decades ,stDate &date)
+{
+	date.year += decades * 10;
+
+	return date;
+}
+
+stDate increaseDateByOneCentury(stDate &date)
+{
+	date.year += 100;
+	return date;
+}
+
+stDate increaseDateByOneMillennium(stDate& date)
+{
+	date.year += 1000;
+	return date;
+}
+
+void increaseDateFunctions(stDate &date)
+{
+	for(int i = 1; i <= 14; i++)
+	{
+		if (i == 1)
+		{
+			increasingDateByOneDay(date);
+			cout << 1 - 1 << i << " - Adding One Day is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 2)
+		{
+			increasingDateByXDays(10 ,date);
+			cout << 1 - 1 << i << " - Adding Ten Days is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 3)
+		{
+			increasingDateByOneWeek(date);
+			cout << 1 - 1 << i << " - Adding One Week is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 4)
+		{
+			increaseDateByXWeeks(10 , date);
+			cout << 1 - 1 << i << " - Adding Ten Weeks is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 5)
+		{
+			increaseDateByOneMonth(date);
+			cout << 1 - 1 << i << " - Adding One Month is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 6)
+		{
+			increaseDateByXMonths(5 , date);
+			cout << 1 - 1 << i << " - Adding Five Months is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if(i == 7)
+		{
+			increaseDateByOneYear(date);
+			cout << 1 - 1 << i << " - Adding One Year is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 8)
+		{
+			increaseDateByXYears(10 ,date);
+			cout << 1 - 1 << i << " - Adding Ten Years is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 9)
+		{
+			increaseDateByOneDecade(date);
+			cout << 1 - 1 << i << " - Adding One Decade is: " << date.day << "/" << date.month << "/" << date.year << endl;
+
+		}
+		else if (i == 10)
+		{
+			increaseDateByXDecades(1 ,date);
+			cout << 1 - 1 << i << " - Adding Ten Decades is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 11)
+		{
+			increaseDateByOneCentury(date);
+			cout << 1 - 1 << i << " - Adding One Century is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+		else if (i == 12)
+		{
+			increaseDateByOneMillennium(date);
+			cout << 1 - 1 << i << " - Adding One Millennium is: " << date.day << "/" << date.month << "/" << date.year << endl;
+		}
+	}
+}
+
+int main()
+{
+	stDate date = readFullDate();
+
+	increaseDateFunctions(date);
+
+	return 0;
+}

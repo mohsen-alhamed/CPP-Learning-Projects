@@ -1,0 +1,303 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+string enterNumber(string message)
+{
+	string accountNumber;
+	cout << message;
+	cin >> accountNumber;
+	return accountNumber;
+}
+
+string printNumbersInTextFormat(string number)
+{
+	string numberKind = "";
+	short length = number.length(); // = 4
+	string numbersTextFormat = "";
+
+	for (int i = 0; i < number.length(); i++)
+	{
+		length = number.length() - i;
+
+		if(length == 4)
+		{
+			numberKind = " Thousands ";
+
+			if (number[i] == '1')
+			{
+				numbersTextFormat += "One" + numberKind;
+			}
+			else if (number[i] == '2')
+			{
+				numbersTextFormat += "Two" + numberKind;
+			}
+			else if (number[i] == '3')
+			{
+				numbersTextFormat += "Three" + numberKind;
+			}
+			else if (number[i] == '4')
+			{
+				numbersTextFormat += "Four" + numberKind;
+			}
+			else if (number[i] == '5')
+			{
+				numbersTextFormat += "Five" + numberKind;
+			}
+			else if (number[i] == '6')
+			{
+				numbersTextFormat += "Six" + numberKind;
+			}
+			else if (number[i] == '7')
+			{
+				numbersTextFormat += "Seven" + numberKind;
+			}
+			else if (number[i] == '8')
+			{
+				numbersTextFormat += "Eight" + numberKind;
+			}
+			else if (number[i] == '9')
+			{
+				numbersTextFormat += "Nine" + numberKind;
+			}
+		}
+		else if(length == 3)
+		{
+			numberKind = " Hundreds ";
+
+			if (number[i] == '1')
+			{
+				numbersTextFormat += "One" + numberKind;
+			}
+			else if (number[i] == '2')
+			{
+				numbersTextFormat += "Two" + numberKind;
+			}
+			else if (number[i] == '3')
+			{
+				numbersTextFormat += "Three" + numberKind;
+			}
+			else if (number[i] == '4')
+			{
+				numbersTextFormat += "Four" + numberKind;
+			}
+			else if (number[i] == '5')
+			{
+				numbersTextFormat += "Five" + numberKind;
+			}
+			else if (number[i] == '6')
+			{
+				numbersTextFormat += "Six" + numberKind;
+			}
+			else if (number[i] == '7')
+			{
+				numbersTextFormat += "Seven" + numberKind;
+			}
+			else if (number[i] == '8')
+			{
+				numbersTextFormat += "Eight" + numberKind;
+			}
+			else if (number[i] == '9')
+			{
+				numbersTextFormat += "Nine" + numberKind;
+			}
+		}
+		else if(length == 2)
+		{
+			numberKind = "";
+
+			if (number[i] == '1')
+			{
+				numbersTextFormat += "Ten" + numberKind;
+			}
+			else if (number[i] == '2')
+			{
+				numbersTextFormat += "Twenty" + numberKind;
+			}
+			else if (number[i] == '3')
+			{
+				numbersTextFormat += "Thirty" + numberKind;
+			}
+			else if (number[i] == '4')
+			{
+				numbersTextFormat += "Forty" + numberKind;
+			}
+			else if (number[i] == '5')
+			{
+				numbersTextFormat += "Fifty" + numberKind;
+			}
+			else if (number[i] == '6')
+			{
+				numbersTextFormat += "Sixty" + numberKind;
+			}
+			else if (number[i] == '7')
+			{
+				numbersTextFormat += "Seventy" + numberKind;
+			}
+			else if (number[i] == '8')
+			{
+				numbersTextFormat += "Eighty" + numberKind;
+			}
+			else if (number[i] == '9')
+			{
+				numbersTextFormat += "Ninety" + numberKind;
+			}
+		}
+		else
+		{
+			numberKind = " ";
+
+			if (number[i] == '1')
+			{
+				numbersTextFormat += " One" + numberKind;
+			}
+			else if (number[i] == '2')
+			{
+				numbersTextFormat += " Two" + numberKind;
+			}
+			else if (number[i] == '3')
+			{
+				numbersTextFormat += " Three" + numberKind;
+			}
+			else if (number[i] == '4')
+			{
+				numbersTextFormat += " Four" + numberKind;
+			}
+			else if (number[i] == '5')
+			{
+				numbersTextFormat += " Five" + numberKind;
+			}
+			else if (number[i] == '6')
+			{
+				numbersTextFormat += " Six" + numberKind;
+			}
+			else if (number[i] == '7')
+			{
+				numbersTextFormat += " Seven" + numberKind;
+			}
+			else if (number[i] == '8')
+			{
+				numbersTextFormat += " Eight" + numberKind;
+			}
+			else if (number[i] == '9')
+			{
+				numbersTextFormat += " Nine" + numberKind;
+			}
+		}
+	}
+	return numbersTextFormat;
+}
+
+int main()
+{
+	string number = enterNumber("Enter a Number? ");
+	cout << endl;
+	cout << printNumbersInTextFormat(number);
+	
+	return 0;
+}
+
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+int enterNumber(string message)
+{
+	int number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+string numberToText(int number)
+{
+	if(number == 0)
+	{
+		return "";
+	}
+
+	if(number >= 1 && number <= 19)
+	{
+		string arr[] = {
+		"" ,"one", "two", "three", "four", "five",
+		"six", "seven", "eight", "nine", "ten",
+		"eleven", "twelve", "thirteen", "fourteen", "fifteen",
+		"sixteen", "seventeen", "eighteen", "nineteen"
+		};
+
+		return arr[number] + " ";
+	}
+
+	if(number >= 20 && number <= 99)
+	{
+		string arr[] = { "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "ninety" };
+		return arr[number / 10] + " " + numberToText(number % 10);
+	}
+
+	if(number >= 100 && number <= 199)
+	{
+		return "One Hundred " + numberToText(number % 100); 
+	}
+
+	if(number >= 200 && number <= 999)
+	{
+		return numberToText(number / 100) + "Hundreds " + numberToText(number % 100);
+	}
+
+	if (number >= 1000 && number <= 1999)
+	{
+		return "One Thousand " + numberToText(number % 1000);
+	}
+
+	if (number >= 2000 && number <= 999999)
+	{
+		return numberToText(number / 1000) + "Thousands " + numberToText(number % 1000);
+	}
+
+	if(number >= 1000000 && number <= 1999999)
+	{
+		return "One Million " + numberToText(number % 1000000);
+	}
+
+	if (number >= 2000000 && number <= 999999999)
+	{
+		return numberToText(number / 1000000) + "Millions " + numberToText(number % 1000000);
+	}
+
+	if (number >= 1000000000 && number <= 1999999999)
+	{
+		return "One Billion " + numberToText(number % 1000000000);
+	}
+	else 
+	{
+		return numberToText(number / 1000000000) + "Billions " + numberToText(number % 1000000000);
+	}
+}
+
+int main()
+{
+	int number = enterNumber("Enter a Number? ");
+	
+	cout << numberToText(number) << endl;
+
+	return 0;
+}

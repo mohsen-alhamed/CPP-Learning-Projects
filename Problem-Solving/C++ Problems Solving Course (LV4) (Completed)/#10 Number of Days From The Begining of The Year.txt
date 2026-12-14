@@ -1,0 +1,140 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	bool leapYear = leapYearCheck(year);
+	return (month == 2 && leapYear == true ? 29 : (month == 2 && leapYear == false ? 28 : (month == 4 || month == 6 || month == 9 || month == 11 ? 30 : 31)));
+
+}
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short countDays = 0;
+
+	for(int i = 1; i <= month; i++) 
+	{
+
+		short numberOfDays = numberOfDaysInMonth(year, i);
+
+		for (int j = 1; j <= numberOfDays; j++) 
+		{
+
+			countDays += 1;
+
+			if(i == month && j == day)
+			{
+				break;
+			}
+			
+		}
+	}
+	return countDays;
+}
+
+
+int main()
+{
+	cout << "Please Enter a Year: ";
+	short year = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	short month = enterNumber();
+
+	cout << "Please Enter a Day: ";
+	short day = enterNumber();
+
+	cout << "\nNumber of Days From The Begining of The Year is " << numberOfDaysFromTheBeginingOfYear(year, month, day) << endl;
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+short enterNumber()
+{
+	short number;
+	cin >> number;
+	return number;
+}
+
+bool leapYearCheck(int year)
+{
+	return (year % 400 == 0 || year % 4 == 0 && year % 100 != 0);
+}
+
+short numberOfDaysInMonth(short year, short month)
+{
+	if (month < 0 || month > 12)
+		return 0;
+
+	bool leapYear = leapYearCheck(year);
+	return (month == 2 && leapYear == true ? 29 : (month == 2 && leapYear == false ? 28 : (month == 4 || month == 6 || month == 9 || month == 11 ? 30 : 31)));
+
+}
+
+short numberOfDaysFromTheBeginingOfYear(short year, short month, short day)
+{
+	short totalDays = 0;
+
+	for(int i = 1; i <= month - 1; i++) 
+	{
+		totalDays += numberOfDaysInMonth(year, i);
+	}
+	
+	totalDays += day;
+	return totalDays;
+}
+
+
+int main()
+{
+	cout << "Please Enter a Year: ";
+	short year = enterNumber();
+
+	cout << "Please Enter a Month: ";
+	short month = enterNumber();
+
+	cout << "Please Enter a Day: ";
+	short day = enterNumber();
+
+	cout << "\nNumber of Days From The Begining of The Year is " << numberOfDaysFromTheBeginingOfYear(year, month, day) << endl;
+
+	return 0;
+}
