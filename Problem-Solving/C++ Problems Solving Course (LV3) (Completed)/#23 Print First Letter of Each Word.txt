@@ -1,0 +1,46 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string EnterName(string message) 
+{
+	string name;
+	cout << message;
+	getline(cin, name);
+	return name;
+
+}
+
+void printFirstLetterOfEachWord(string name)
+{
+	if (name[0] != ' ')
+	{
+		cout << name[0] << endl;
+	}
+	for(int i = 0; i < name.length(); i++)
+	{
+		if(name[i] == ' ')
+		{
+			cout << name[i + 1] << endl;
+		}
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	printFirstLetterOfEachWord(EnterName("Please Enter Your Name:"));
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution(MUST WRITE):

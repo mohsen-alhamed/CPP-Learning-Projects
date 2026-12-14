@@ -1,0 +1,132 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string trimL(string fullName)
+{
+	short pos = 0;
+
+	for(int i = 0; i < fullName.length(); i++)//   Mohsen.
+	{
+		if(fullName[i] != ' ')
+		{
+			pos = i;
+			break;
+		}
+	}
+	
+	return fullName.erase(0, pos);
+}
+
+string trimR(string fullName)
+{
+	short pos = 0;
+
+	for (int i = fullName.length() - 1; 0 < i; i--)//   Mohsen.
+	{
+		if (fullName[i] != ' ')
+		{
+			pos = i;
+			break;
+		}
+	}
+
+	return fullName.erase(fullName.length(), pos);
+}
+
+string trim(string fullName)
+{
+	fullName = trimL(fullName);
+	fullName = trimR(fullName);
+
+	return fullName;
+}
+
+int main()
+{
+	string fullName = "     Mohsen Al-hamed     ";
+
+	//print the normal
+	cout << "String     = " << fullName << endl << endl;
+	
+	//print left trim:
+	cout << "Trim Left  = " << trimL(fullName) << endl;
+
+	//print right trim:
+	cout << "Trim Right = " << trimR(fullName) << endl;
+
+	//trim
+	cout << "Trim       = " << trim(fullName) << endl;
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string trimL(string fullName)
+{
+	for(int i = 0; i < fullName.length(); i++)//   Mohsen.
+	{
+		if(fullName[i] != ' ')
+		{
+			return fullName.substr(i, fullName.length() - i);
+		}
+	}
+	return "";
+}
+
+string trimR(string fullName)
+{
+	short pos = 0;
+
+	for (int i = fullName.length() - 1; 0 < i; i--)//   Mohsen.
+	{
+		if (fullName[i] != ' ')
+		{
+			return fullName.substr(0, i + 1);
+		}
+	}
+	return "";
+}
+
+string trim(string fullName)
+{
+	return trimL(trimR(fullName));
+}
+
+int main()
+{
+	string fullName = "     Mohsen Al-hamed     ";
+
+	//print the normal
+	cout << "String     = " << fullName << endl << endl;
+	
+	//print left trim:
+	cout << "Trim Left  = " << trimL(fullName) << endl;
+
+	//print right trim:
+	cout << "Trim Right = " << trimR(fullName) << endl;
+
+	//trim
+	cout << "Trim       = " << trim(fullName) << endl;
+
+	return 0;
+}

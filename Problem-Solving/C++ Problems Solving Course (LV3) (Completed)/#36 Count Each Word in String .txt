@@ -1,0 +1,59 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+short countEachWordInString(string text)
+{
+	short wordCounter = 0;
+	string  delim = " ";
+
+	cout << "Your String Words Are:\n";
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			wordCounter++;
+		}
+
+		text.erase(0, pos + delim.length());
+
+	}
+
+	if (text != "")
+	{
+		wordCounter++;
+	}
+
+	return wordCounter;
+
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter a Text:\n");
+	cout << "The Number of Words in The String = " << countEachWordInString(text);
+
+	return 0;
+}

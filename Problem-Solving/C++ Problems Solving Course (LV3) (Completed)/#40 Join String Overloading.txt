@@ -1,0 +1,104 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void joinString(string arrString[], short length, string delim)
+{
+	short count = 0;
+	short arrLength;
+
+	for (int i = 0; i < length; i++)
+	{
+		cout << arrString[i];
+		if (count != length - 1)
+		{
+			cout << delim;
+			count++;
+		}
+	}
+}
+
+void joinString(string arrString[], string delim)
+{
+	short count = 0;
+
+	for (int i = 0; i < 4; i++)
+	{
+		cout << arrString[i];
+		if (count != 4 - 1)
+		{
+			cout << delim;
+			count++;
+		}
+	}
+}
+
+int main()
+{
+
+	string arrString[] = { "Mohsen", "Ali", "Hussein", "Alia" };
+
+	joinString(arrString, 4, ", ");
+	cout << endl;
+	joinString(arrString, ", ");
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string joinString(string arrString[], short length, string delim)
+{
+	string s1 = "";
+
+	for (int i = 0; i < length; i++)
+	{
+		s1 = s1 + arrString[i] + delim;
+	}
+
+	return s1.substr(0, s1.length() - delim.length());
+
+}
+
+string joinString(vector<string> vString, string delim)
+{
+	string s1 = "";
+
+	for (string& s : vString)
+	{
+		s1 = s1 + s + delim;
+	}
+
+	return s1.substr(0, s1.length() - delim.length());
+
+}
+
+int main()
+{
+
+	string arrString[] = { "Mohsen", "Ali", "Hussein", "Alia" };
+	vector<string>vString = {"Mohsen", "Ali", "Hussein", "Alia"};
+
+	cout << "Vector Join String: " << joinString(arrString, 4, ", ") << endl << endl;
+	cout << "Array Join String : " << joinString(vString, ", ");
+
+	return 0;
+}

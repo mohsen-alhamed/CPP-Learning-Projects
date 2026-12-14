@@ -1,0 +1,53 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterText(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+
+}
+
+void printStringToUpper(string text)
+{
+	for (int i = 0; i < text.length(); i++)
+	{
+		cout << char(toupper(text[i]));
+	}
+}
+
+void printStringToLower(string text)
+{
+	for (int i = 0; i < text.length(); i++)
+	{
+		cout << char(tolower(text[i]));
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterText("Please Enter Your Name:");
+
+	cout << "UPPER: ";
+	printStringToUpper(text);
+	cout << endl;
+	cout << "LOWER: ";
+	printStringToLower(text);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution(MUST WRITE):

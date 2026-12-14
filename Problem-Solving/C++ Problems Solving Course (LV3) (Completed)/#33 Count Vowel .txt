@@ -1,0 +1,49 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+bool isCharVowel(char letter)
+{
+	letter = tolower(letter);
+
+	return(letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u');
+}
+
+short countVowel (string text)
+{
+	short vowelCounter = 0;
+
+	for(int i = 0; i < text.length(); i++)
+	{
+		if (isCharVowel(text[i]))
+			vowelCounter++;
+	}
+	return vowelCounter;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter a Text to See How Many Vowel in the Text:\n");
+	
+	cout << "Number of Vowels is: " << countVowel(text);
+	
+	return 0;
+}

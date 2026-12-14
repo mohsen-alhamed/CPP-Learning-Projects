@@ -1,0 +1,74 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void fibonacciSeries(short length)
+{
+	short prev1 = 1, prev2 = 1, fibonacci = 0;
+	for(int i = prev1 + prev2; i <= length; i++)
+	{
+
+		fibonacci = prev1 + prev2; // = 2, 3, 5, 8, 13, 21, 34, 55.
+
+		cout << fibonacci << "  "; // print 2, print 3, print 5, print 8, print 13, pritn 21, print 34, print 55.
+
+		prev1 = prev2;
+		prev2 = fibonacci;
+		
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	fibonacciSeries(10);
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void fibonacciSeries(short length)
+{
+	short prev1 = 1, prev2 = 0, fibonacci = 0;
+	cout << "1    ";
+	for(int i = 2 ; i <= length; i++)
+	{
+
+		fibonacci = prev1 + prev2; 
+
+		cout << fibonacci << "    "; 
+
+		prev2 = prev1;
+		prev1 = fibonacci;
+		
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	fibonacciSeries(10);
+	
+	return 0;
+}

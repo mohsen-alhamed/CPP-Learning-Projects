@@ -1,0 +1,153 @@
+My Solution:
+
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for(int i = 0; i < rows; i++)
+	{
+		for(int j = 0; j < cols; j++)
+		{ 
+			arr[i][j] = randomNumber(1, 100);
+		}
+	}
+}
+
+void printArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for(int i = 0; i < rows; i++)
+	{
+		for(int j = 0; j < cols; j++)
+		{
+			cout << setw(2) << arr[i][j] << "    ";
+		}
+		cout << endl;
+	}
+}
+
+void sumEachRow(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		int sum = 0;
+		for (int j = 0; j < cols; j++)
+		{
+			sum = sum + arr[i][j];
+		}
+		cout << "Row " << i + 1 << " Sum = " << sum << endl;
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3];
+
+	//fill array with random numbers:
+	fillArray3X3WithRandomNumbers(arr, 3, 3);
+	cout << "the following is a 3x3 random matrix:" << endl;
+	//print array with random numbers:
+	printArray3X3WithRandomNumbers(arr, 3, 3);
+	//print the sum of each row of the matrix:
+	cout << "the following is the sum of each row:" << endl;
+	sumEachRow(arr, 3, 3);
+	
+	return 0;
+}
+
+--=================================================================================================
+Abu-hadhoud Solution:
+
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for(int i = 0; i < rows; i++)
+	{
+		for(int j = 0; j < cols; j++)
+		{ 
+			arr[i][j] = randomNumber(1, 100);
+		}
+	}
+}
+
+void printArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for(int i = 0; i < rows; i++)
+	{
+		for(int j = 0; j < cols; j++)
+		{
+			cout << setw(2) << arr[i][j] << "    ";
+		}
+		cout << endl;
+	}
+}
+
+int rowSum(int arr[3][3], short rowNumber, short cols)
+{
+	int sum = 0;
+	for(short j = 0; j <= cols - 1; j++)
+	{
+		sum += arr[rowNumber][j];
+	}
+	return sum;
+}
+
+void printEachRowSum(int arr [3][3], short rows, short cols)
+{
+	cout << "\nthe following are the sum of each row in the matrix:\n";
+	for(short i = 0; i < rows; i++)
+	{
+		cout << "Row " << i + 1 << " Sum = " << rowSum(arr, i, cols) << endl;
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+	
+	int arr[3][3];
+	
+	//fill array with random numbers:
+	fillArray3X3WithRandomNumbers(arr, 3, 3);
+	cout << "the following is a 3x3 random matrix:" << endl;
+	//print array with random numbers:
+	printArray3X3WithRandomNumbers(arr, 3, 3);
+	//print the sum of each row of the matrix:
+	printEachRowSum(arr, 3, 3);
+	
+	return 0;
+}
+
+

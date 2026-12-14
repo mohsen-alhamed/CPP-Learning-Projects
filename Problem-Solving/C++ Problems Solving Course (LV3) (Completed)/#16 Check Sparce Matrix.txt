@@ -1,0 +1,172 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int readNumber(string message)
+{
+	int number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d   ", 1, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+int checkSparceMatrix(int arr[3][3], short rows, short cols)
+{
+	int nonZero = 0;
+	int zero = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if(arr[i][j] == 0)
+			{
+				zero++;
+			}
+			else if(arr[i][j] != 0)
+			{
+				nonZero++;
+			}
+		}
+	}
+	return(zero > nonZero);
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3] =
+	{
+		{8, 0, 8},
+		{0, 8, 0},
+		{8, 0, 8}
+	};
+	//fill matrix with numbers:
+	cout << "the following is matrix1:" << endl;
+
+	//print matrix:
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print if the matrix is sparce or not:
+	if (checkSparceMatrix(arr, 3, 3) == 1)
+		cout << "Yes, It is Sparce";
+	else
+		cout << "No, It's Not Sparse";
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int readNumber(string message)
+{
+	int number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d   ", 1, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+int countMatrix(int arr[3][3], short rows, short cols, int givenNumber)
+{
+	int count = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if (arr[i][j] == givenNumber)
+			{
+				count++;
+			}
+		}
+	}
+	return count;
+}
+
+bool checkSparceMatrix(int arr[3][3], short rows, short cols)
+{
+	short matrixSize = rows * cols;
+	return(countMatrix(arr, 3, 3, 0) >= (matrixSize / 2));
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3] =
+	{
+		{8, 0, 8},
+		{0, 8, 0},
+		{8, 0, 8}
+	};
+	//fill matrix with numbers:
+	cout << "the following is matrix1:" << endl;
+
+	//print matrix:
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print if the matrix is sparce or not:
+	if (checkSparceMatrix(arr, 3, 3))
+		cout << "Yes, It is Sparce";
+	else
+		cout << "No, It's Not Sparse";
+
+	return 0;
+}

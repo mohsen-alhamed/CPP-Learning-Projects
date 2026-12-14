@@ -1,0 +1,70 @@
+My/Abu-Houd Solution(method 1):
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+int countSmallLettersInString(string text)
+{
+	short count = 0;
+
+	for(int i = 0; i < text.length(); i++)
+	{
+		if(islower(text[i]))
+		{
+			count += 1;
+		}
+	}
+	return count;
+}
+
+int countCapitalLettersInString(string text)
+{
+	short count = 0;
+
+	for (int i = 0; i < text.length(); i++)
+	{
+		if (isupper(text[i]))
+		{
+			count += 1;
+		}
+	}
+	return count;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter a Text:\n");
+
+	//print length:
+	cout << "String Length:\n";
+	cout << text.length() << endl;
+
+	//count small letters:
+	cout << "Small Letters Count:\n";
+	cout << countSmallLettersInString(text) << endl;
+
+	//cout capital letters:
+	cout << "Capital Letters Count:\n";
+	cout << countCapitalLettersInString(text) << endl;
+
+	return 0;
+}
+--=================================================================================================
+method 2 ?

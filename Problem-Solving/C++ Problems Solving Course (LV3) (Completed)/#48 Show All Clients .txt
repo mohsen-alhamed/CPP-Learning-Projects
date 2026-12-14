@@ -1,0 +1,127 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+const string clientFileName = "Clients_Data_Record.txt";
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+vector<string>vSplit(string text, string delim)
+{
+	vector<string>vString;
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	return vString;
+}
+
+sClient convertLineToRecord(string line, string seperator = "#//#")
+{
+	sClient client;
+	vector<string>vClientData;
+
+	vClientData = vSplit(line, seperator);
+
+	client.accountNumber = vClientData[0];
+	client.pinCode = vClientData[1];
+	client.name = vClientData[2];
+	client.phone = vClientData[3];
+	client.accountBalance = stod(vClientData[4]);
+
+	return client;
+}
+
+vector <sClient> loadClientsDataFromFile(string fileName)
+{
+
+	vector<sClient> vClients;
+	fstream fileRecord;
+	fileRecord.open(fileName, ios::in); //Read Mode.
+
+	if (fileRecord.is_open())
+	{
+		string line;
+		sClient client;
+
+		while (getline(fileRecord, line))
+		{
+			client = convertLineToRecord(line);
+			vClients.push_back(client);
+		}
+
+		fileRecord.close();
+	}
+
+	return vClients;
+}
+
+void printClientCard(sClient client)
+{
+	cout << "| " << setw(15) << left << client.accountNumber;
+	cout << "| " << setw(10) << left << client.pinCode;
+	cout << "| " << setw(40) << left << client.name;
+	cout << "| " << setw(12) << left << client.phone;
+	cout << "| " << setw(12) << left << client.accountBalance;
+}
+
+void printAllClientsData(vector<sClient>vClients)
+{
+	cout << "\n\t\t\t\t\tClient List (" << vClients.size() << ") Client(s).";
+	cout << "\n_______________________________________________________";
+	cout << "_________________________________________\n" << endl;
+	cout << "| " << left << setw(15) << "Account Number";
+	cout << "| " << left << setw(10) << "Pin Code";
+	cout << "| " << left << setw(40) << "Client Name";
+	cout << "| " << left << setw(12) << "Phone";
+	cout << "| " << left << setw(12) << "Balance";
+	cout << "\n_______________________________________________________";
+	cout << "_________________________________________\n" << endl;
+
+	for(sClient &client : vClients)
+	{
+		printClientRecord(client);
+		cout << endl;
+	}
+}
+
+int main()
+{
+	vector<sClient>vClients = loadClientsDataFromFile(clientFileName);
+
+	printAllClientsData(vClients);
+
+	return 0;
+}

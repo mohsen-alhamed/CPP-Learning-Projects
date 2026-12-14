@@ -1,0 +1,86 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillMatrixWithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	int counter = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			arr[i][j] = randomNumber(1, 100);
+		}
+	}
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d  ", 2, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+bool checkMatricesTypicality(int arr1[3][3], int arr2[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if (arr1[i][j] != arr2[i][j])
+				return 0;
+		}
+	}
+	return 1;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr1[3][3], arr2[3][3];
+	//fill matrix1 with numbers:
+	fillMatrixWithRandomNumbers(arr1, 3, 3);
+	cout << "the following is matrix1:" << endl;
+
+	//print matrix1:
+	printMatrix(arr1, 3, 3);
+
+	cout << endl;
+
+	//fill matrix2 with numbers:
+	fillMatrixWithRandomNumbers(arr2, 3, 3);
+	cout << "the following is matrix2:" << endl;
+
+	//print matrix2:
+	printMatrix(arr2, 3, 3);
+
+	cout << endl;
+
+	//check if the matrices are typical:
+	if (checkMatricesTypicality(arr1, arr2, 3, 3))
+		cout << "Yes, Matrices Are Typical";
+	else
+		cout << "No, Martices Are Not Typical";
+
+	return 0;
+}

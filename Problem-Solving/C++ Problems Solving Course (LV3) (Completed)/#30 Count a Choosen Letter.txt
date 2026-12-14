@@ -1,0 +1,53 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+char enterChar(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+}
+
+short countChoosenLetterInString(string text, char letter)
+{
+	short countLetter = 0;
+
+	for(int i = 0; i < text.length(); i++)
+	{
+		if((text[i] == letter))
+		{
+			countLetter += 1;
+		}
+	}
+	return countLetter;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter your String:\n");
+	char letter = enterChar("Please Enter a Character:\n");
+
+	cout << "\nLetter '" << letter << "' Count = " << countChoosenLetterInString(text, letter);
+
+	return 0;
+}

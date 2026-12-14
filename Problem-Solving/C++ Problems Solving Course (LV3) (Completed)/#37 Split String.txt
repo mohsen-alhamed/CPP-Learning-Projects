@@ -1,0 +1,60 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+vector<string>vSplit(string text, string delim)
+{
+	short pos = 0;
+	string sWord;
+
+	vector<string>vString;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			 vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(sWord);
+	}
+
+}
+
+int main()
+{
+	vector<string>vString;
+
+	vString = vSplit(enterString("Please Enter a Text:\n"), "");
+
+	cout << "Tokens = " << vString.size() << endl;
+
+	for (string& word : vString)
+	{
+		cout << word << endl;
+	}
+
+	return 0;
+}

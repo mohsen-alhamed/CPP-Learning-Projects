@@ -1,0 +1,210 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct sClient
+{
+	string accountNumber = "";
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+sClient ReadNewClient()
+{
+	sClient client;
+
+	cout << "Adding New Client:\n\n";
+
+	cout << "Enter Account Number?: ";
+	getline(cin >> ws, client.accountNumber);
+
+	cout << "Enter Pin Code?: ";
+	getline(cin, client.pinCode);
+
+	cout << "Enter Name?: ";
+	getline(cin, client.name);
+
+	cout << "Enter Phone Number?: ";
+	getline(cin, client.phone);
+
+	cout << "Enter Account Balance?: ";
+	cin >> (cin, client.accountBalance);
+
+	return client;
+}
+
+string convertRecordToLine(sClient client, string seperator = "#//#")
+{
+	string stClientRecord = "";
+
+	stClientRecord += client.accountNumber + seperator;
+	stClientRecord += client.pinCode + seperator;
+	stClientRecord += client.name + seperator;
+	stClientRecord += client.phone + seperator;
+	stClientRecord += to_string(client.accountBalance);
+
+	return stClientRecord;
+}
+
+void addingRecordToFile()
+{
+	short count = 1;
+
+	// read the client data:
+	sClient client;
+	client = ReadNewClient();
+
+	fstream fileRecord;
+
+	fileRecord.open("Clients_Data_Record.txt", ios::out); //Write Mode.
+
+	if (fileRecord.is_open())
+	{
+		// print client record in file:
+		fileRecord << count << " - " << convertRecordToLine(client) << endl;
+		fileRecord.close();
+	}
+
+	string addMore;
+
+	cout << "\nClient Added Successfully, do you want to add more client?: ";
+	cin >> addMore;
+
+	while (addMore == "Y" || addMore == "y")
+	{
+		system("cls");
+
+		client = ReadNewClient();
+
+		fileRecord.open("Clients_Data_Record.txt", ios::out | ios::app); //Append Mode.
+
+		if (fileRecord.is_open())
+		{
+			count++;
+			// print client record in file:
+			fileRecord << count << " - " << convertRecordToLine(client) << endl;
+			fileRecord.close();
+		}
+
+		cout << "\nClient Added Successfully, do you want to add more client?: ";
+		cin >> addMore;
+
+	}
+}
+
+int main()
+{
+	addingRecordToFile();
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct sClient
+{
+	string accountNumber = "";
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+sClient ReadNewClient()
+{
+	sClient client;
+
+	cout << "Enter Account Number?: ";
+	getline(cin >> ws, client.accountNumber);
+
+	cout << "Enter Pin Code?: ";
+	getline(cin, client.pinCode);
+
+	cout << "Enter Name?: ";
+	getline(cin, client.name);
+
+	cout << "Enter Phone Number?: ";
+	getline(cin, client.phone);
+
+	cout << "Enter Account Balance?: ";
+	cin >> (cin, client.accountBalance);
+
+	return client;
+}
+
+string convertRecordToLine(sClient client, string seperator = "#//#")
+{
+	string stClientRecord = "";
+
+	stClientRecord += client.accountNumber + seperator;
+	stClientRecord += client.pinCode + seperator;
+	stClientRecord += client.name + seperator;
+	stClientRecord += client.phone + seperator;
+	stClientRecord += to_string(client.accountBalance);
+
+	return stClientRecord;
+}
+
+void addDataLineToFile(string fileName, string stDataLine)
+{
+	fstream fileRecord;
+	fileRecord.open(fileName, ios::out | ios::app); 
+
+	if (fileRecord.is_open())
+	{
+		fileRecord << stDataLine << endl;
+		fileRecord.close();
+	}
+}
+
+void addNewClient()
+{
+	sClient client;
+	client = ReadNewClient();
+	addDataLineToFile("Clients_Data_Record.txt", convertRecordToLine(client));
+}
+
+void addClients()
+{
+	char addMore = 'Y';
+
+	do
+	{
+		system("cls");
+		cout << "Adding New Client:\n\n";
+
+		addNewClient();
+		cout << "\nClient Added Successfully, do you want to add more client?:";
+		cin >> addMore;
+
+	}
+	while (toupper(addMore) == 'Y');
+
+}
+
+int main()
+{
+	addClients();
+	return 0;
+}

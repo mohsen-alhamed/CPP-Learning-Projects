@@ -1,0 +1,75 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+char enterChar(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+}
+
+short countChoosenMatchLetterInString(string text, char letter)
+{
+	short countMatchCase = 0;
+	
+
+	for(int i = 0; i < text.length(); i++)
+	{
+		if((text[i] == letter))
+		{
+			countMatchCase += 1;
+		}
+	}
+	return countMatchCase;
+}
+
+short countChoosenNotMatchLetterInString(string text, char letter)
+{
+	short countNotMatchCase = 0;
+
+	for (int i = 0; i < text.length(); i++) 
+	{
+		if ((text[i] == toupper(letter)))
+		{
+			countNotMatchCase += 1;
+		}
+		else if((text[i] == tolower(letter)))
+		{
+			countNotMatchCase += 1;
+		}
+	}
+	return countNotMatchCase;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter your String:\n");
+	char letter = enterChar("Please Enter a Character:\n");
+
+	cout << "\nLetter '" << letter << "' Count = " << countChoosenMatchLetterInString(text, letter) << endl;
+	cout << "\nLetter '" << char(toupper(letter)) << " Or '" << char(tolower(letter)) << "' Count = " << countChoosenNotMatchLetterInString(text, letter) << endl;
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:

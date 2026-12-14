@@ -1,0 +1,95 @@
+My/Abu-hadhoud Solution:
+
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			arr[i][j] = randomNumber(1, 100);
+		}
+	}
+}
+
+void printArray3X3WithRandomNumbers(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			cout << setw(3) << arr[i][j] << "    ";
+		}
+		cout << endl;
+	}
+}
+
+int colSum(int arr[3][3], short rows, short colNumber)
+{
+	int sum = 0;
+	for (short j = 0; j <= rows - 1; j++)
+	{
+		sum += arr[j][colNumber];
+	}
+	return sum;
+}
+
+void printEachColSum(int arr[3][3], short rows, short cols)
+{
+	cout << "\nthe following are the sum of each col in the matrix:\n";
+	for (short i = 0; i < rows; i++)
+	{
+		cout << "Col " << i + 1 << " Sum = " << colSum(arr, rows, i) << endl;
+	}
+}
+
+void passSumOfEachColToArray2(int arr1[3][3], int arr2[3], short rows, short cols)
+{
+	for (short i = 0; i < cols; i++)
+	{
+		arr2[i] = colSum(arr1, rows, i);
+	}
+}
+
+void printArray2(int arr1[3], short row)
+{
+	cout << "\nthe following are the sum of each col in the matrix:\n";
+	for (short i = 0; i < row; i++)
+	{
+		cout << "Col " << i + 1 << " Sum = " << arr1[i] << endl;
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3];
+
+	//fill array with random numbers:
+	fillArray3X3WithRandomNumbers(arr, 3, 3);
+	cout << "the following is a 3x3 random matrix:" << endl;
+	//print array with random numbers:
+	printArray3X3WithRandomNumbers(arr, 3, 3);
+	//print the sum of each row of the matrix:
+	printEachColSum(arr, 3, 3);
+
+	return 0;
+}
+

@@ -1,0 +1,147 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+void reverseWord(string text, vector<string>vString)
+{
+	string  delim = " ";
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	for(int i = vString.size() - 1; 0 <= i; i--)
+	{
+		cout << vString[i] << " ";
+	}
+
+
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	vector<string>vString;
+	string text = enterString("Please Enter a Text:\n");
+
+	cout << endl;
+
+	cout << "String After Reversing Words:\n";
+	reverseWord(text, vString);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+vector<string>splitString(string text, string delim)
+{
+	short pos = 0;
+	string sWord;
+
+	vector<string>vString;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(sWord);
+	}
+
+}
+
+string reverseWordsInString(string s1)
+{
+	vector<string>vString;
+	string s2 = "";
+
+	vString = splitString(s1, " ");
+
+	//declare iterator:
+	vector<string>::iterator iter = vString.end();
+
+	while(iter != vString.begin())
+	{
+		--iter;
+
+		s2 = s2 + *iter + " ";
+	}
+
+	return s2 = s2.substr(0, s2.length() - 1);
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	vector<string>vString;
+	string text = enterString("Please Enter a Text:\n");
+
+	cout << endl;
+
+	cout << "String After Reversing Words:\n";
+	cout << reverseWordsInString(text);
+	cout << endl;
+
+	return 0;
+}

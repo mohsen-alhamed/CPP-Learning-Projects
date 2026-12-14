@@ -1,0 +1,47 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+bool isCharVowel(char letter)
+{
+	letter = tolower(letter);
+
+	return(letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u');
+}
+
+void printAllVowels(string text)
+{
+	cout << "Number of Vowels in the Text: ";
+	for (int i = 0; i < text.length(); i++)
+	{
+		if (isCharVowel(text[i]))
+			cout << text[i] << "  ";
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	string text = enterString("Please Enter a Text:\n");
+	
+	printAllVowels(text);
+	
+	return 0;
+}

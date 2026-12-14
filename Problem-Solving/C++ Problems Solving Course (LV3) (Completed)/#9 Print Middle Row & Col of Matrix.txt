@@ -1,0 +1,178 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillMatrix(int arr[3][3], short rows, short cols)
+{
+	int counter = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			arr[i][j] = randomNumber(1, 10);
+		}
+	}
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d  ", 2, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+void printMiddleRowOfMatrix(int arr[3][3])
+{
+	for (int i = 0; i < 3; i++)
+	{
+		printf("%0*d  ", 2, arr[1][i]);
+	}
+}
+
+void printMiddleColOfMatrix(int arr[3][3])
+{
+	for (int i = 0; i < 3; i++)
+	{
+		printf("%0*d  ", 2, arr[i][1]);
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3];
+	//fill matrix with numbers:
+	fillMatrix(arr, 3, 3);
+	cout << "the following is matrix:" << endl;
+
+	//print matrix:
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print the middle row matrix:
+	cout << "middle row of the matrix is: " << endl;
+	printMiddleRowOfMatrix(arr);
+
+	cout << endl;
+
+	//print the middle col matrix:
+	cout << "middle col of the matrix is: " << endl;
+	printMiddleColOfMatrix(arr);
+
+
+
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void fillMatrix(int arr[3][3], short rows, short cols)
+{
+	int counter = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			arr[i][j] = randomNumber(1, 10);
+		}
+	}
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d  ", 2, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+void printMiddleRowOfMatrix(int arr[3][3], short rows, short cols)
+{
+
+	short middleRow = rows / 2;
+
+	for (int i = 0; i < cols; i++)
+	{
+		printf("%0*d  ", 2, arr[middleRow][i]);
+	}
+}
+
+void printMiddleColOfMatrix(int arr[3][3], short rows, short cols)
+{
+
+	short middleCol = cols / 2;
+
+	for (int i = 0; i < rows; i++)
+	{
+		printf("%0*d  ", 2, arr[i][middleCol]);
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3];
+	//fill matrix with numbers:
+	fillMatrix(arr, 3, 3);
+	cout << "the following is matrix:" << endl;
+
+	//print matrix:
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print the middle row matrix:
+	cout << "middle row of the matrix is: " << endl;
+	printMiddleRowOfMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print the middle col matrix:
+	cout << "middle col of the matrix is: " << endl;
+	printMiddleColOfMatrix(arr, 3, 3);
+
+	return 0;
+}

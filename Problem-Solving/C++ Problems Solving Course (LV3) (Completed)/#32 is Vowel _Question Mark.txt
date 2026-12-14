@@ -1,0 +1,82 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+char enterChar(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+}
+
+bool isCharVowel(char letter)
+{
+	if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u' || letter == 'A' || letter == 'I' || letter == 'E' || letter == 'O' || letter == 'U')
+		return true;
+	else
+		return false;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	char letter = enterChar("Please Enter a Character to See if it a Vowel or Not:\n");
+	
+	if (isCharVowel(letter))
+		cout << "Yes Letter '" << letter << "' us Vowel";
+	else
+		cout << "No Letter '" << letter << "' us Not a Vowel";
+	
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+char enterChar(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+}
+
+bool isCharVowel(char letter)
+{
+	letter = tolower(letter);
+
+	return(letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u');
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	char letter = enterChar("Please Enter a Character to See if it a Vowel or Not:\n");
+	
+	if (isCharVowel(letter))
+		cout << "Yes Letter '" << letter << "' us Vowel";
+	else
+		cout << "No Letter '" << letter << "' us Not a Vowel";
+	
+	return 0;
+}

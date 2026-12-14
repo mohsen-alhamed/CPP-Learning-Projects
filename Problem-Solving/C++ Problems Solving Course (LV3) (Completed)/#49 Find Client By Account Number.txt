@@ -1,0 +1,134 @@
+My/ Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+const string clientFileName = "Clients_Data_Record.txt";
+
+string enterAccountNumber(string message)
+{
+	string accountNumber;
+	cout << message;
+	cin >> accountNumber;
+	return accountNumber;
+}
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+vector<string>vSplit(string text, string delim)
+{
+	vector<string>vString;
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	return vString;
+}
+
+sClient convertLineToRecord(string line, string seperator = "#//#")
+{
+	sClient client;
+	vector<string>vClientData;
+
+	vClientData = vSplit(line, seperator);
+
+	client.accountNumber = vClientData[0];
+	client.pinCode = vClientData[1];
+	client.name = vClientData[2];
+	client.phone = vClientData[3];
+	client.accountBalance = stod(vClientData[4]);
+
+	return client;
+}
+
+vector <sClient> loadClientsDataFromFile(string fileName)
+{
+
+	vector<sClient> vClients;
+	fstream fileRecord;
+	fileRecord.open(fileName, ios::in); //Read Mode.
+
+	if (fileRecord.is_open())
+	{
+		string line;
+		sClient client;
+		while (getline(fileRecord, line))
+		{
+			client = convertLineToRecord(line);
+			vClients.push_back(client);
+		}
+
+		fileRecord.close();
+	}
+
+	return vClients;
+}
+
+void printClientRecord(sClient client)
+{
+	cout << "Account Number : " << client.accountNumber << endl;
+	cout << "pin Code       : " << client.pinCode << endl;
+	cout << "Name           : " << client.name << endl;
+	cout << "Phone          : " << client.phone << endl;
+	cout << "Account Balance: " << client.accountBalance << endl;
+}
+
+bool findRecordByAccountNumber(sClient &client, string& accountNumber)
+{
+
+	vector<sClient>vClients = loadClientsDataFromFile(clientFileName);
+
+	for(sClient &c : vClients)
+	{
+		if (c.accountNumber == accountNumber)
+		{
+			client = c;
+			return true;
+		}
+	}
+	return false;
+}
+
+int main()
+{
+	sClient client;
+	string accountNumber = enterAccountNumber("Please Enter Account Number?: ");
+
+	if (findRecordByAccountNumber(client, accountNumber))
+		printClientRecord(client);
+	else
+		cout << "\nClient With Account Number (" << accountNumber << ") Not Found.";
+
+	return 0;
+}

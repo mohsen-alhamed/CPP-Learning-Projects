@@ -1,0 +1,101 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+string removePunctuations(string s1)
+{
+
+	string fullString;
+
+	for(int i = 0; i < s1.length(); i++)
+	{
+		if(ispunct(s1[i]))
+		{
+			s1.erase(s1.find(s1[i]), 1);
+		}
+	}
+
+	return s1;
+
+}
+
+int main()
+{
+	string s1 = enterString("Please Enter a String:");
+
+	cout << "\nOriginal String:" << endl;
+	cout << s1 << endl;
+
+	cout << "\nString After Removing The Punctuations:\n";
+	cout << removePunctuations(s1) << endl;
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+string removePunctuations(string s1)
+{
+
+	string fullString = "";
+
+	for(int i = 0; i < s1.length(); i++)
+	{
+		if(!ispunct(s1[i]))
+		{
+			fullString = fullString + s1[i];
+		}
+	}
+
+	return fullString;
+
+}
+
+int main()
+{
+	string s1 = enterString("Please Enter a String:");
+
+	cout << "\nOriginal String:" << endl;
+	cout << s1 << endl;
+
+	cout << "\nString After Removing The Punctuations:\n";
+	cout << removePunctuations(s1) << endl;
+
+	return 0;
+}

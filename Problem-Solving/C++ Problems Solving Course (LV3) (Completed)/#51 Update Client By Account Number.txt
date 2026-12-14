@@ -1,0 +1,447 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+const string clientFileName = "Clients_Data_Record.txt";
+
+string enterAccountNumber(string message)
+{
+	string accountNumber;
+	cout << message;
+	cin >> accountNumber;
+	return accountNumber;
+}
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+	bool markForUpdate = false;
+};
+
+vector<string>vSplit(string text, string delim)
+{
+	vector<string>vString;
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	return vString;
+}
+
+string convertRecordToLine(sClient client, string seperator = "#//#")
+{
+	string stClientRecord = "";
+
+	stClientRecord += client.accountNumber + seperator;
+	stClientRecord += client.pinCode + seperator;
+	stClientRecord += client.name + seperator;
+	stClientRecord += client.phone + seperator;
+	stClientRecord += to_string(client.accountBalance);
+
+	return stClientRecord;
+}
+
+sClient convertLineToRecord(string line, string seperator = "#//#")
+{
+	sClient client;
+	vector<string>vClientData;
+
+	vClientData = vSplit(line, seperator);
+
+	client.accountNumber = vClientData[0];
+	client.pinCode = vClientData[1];
+	client.name = vClientData[2];
+	client.phone = vClientData[3];
+	client.accountBalance = stod(vClientData[4]);
+
+	return client;
+}
+
+vector <sClient> loadClientsDataFromFile(string fileName)
+{
+
+	vector<sClient> vClients;
+	fstream fileRecord;
+	fileRecord.open(fileName, ios::in); //Read Mode.
+
+	if (fileRecord.is_open())
+	{
+		string line;
+		sClient client;
+		while (getline(fileRecord, line))
+		{
+			client = convertLineToRecord(line);
+			vClients.push_back(client);
+		}
+
+		fileRecord.close();
+	}
+
+	return vClients;
+}
+
+void printClientRecord(sClient client)
+{
+	cout << "Account Number : " << client.accountNumber << endl;
+	cout << "pin Code       : " << client.pinCode << endl;
+	cout << "Name           : " << client.name << endl;
+	cout << "Phone          : " << client.phone << endl;
+	cout << "Account Balance: " << client.accountBalance << endl;
+}
+
+bool findRecordByAccountNumber(sClient &client, vector<sClient> vClients, string& accountNumber)
+{
+	for(sClient &c : vClients)
+	{
+		if (c.accountNumber == accountNumber)
+		{
+			client = c;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool markClientForUpdateByAccountNumber(string accountNumber, vector <sClient>& vClients)
+{
+	for(sClient& c : vClients)
+	{
+		if(c.accountNumber == accountNumber)
+		{
+			c.markForUpdate = true;
+			return true;
+		}
+	}
+	return false;
+}
+
+vector<sClient> saveClientsDataToFile(string fileName, vector<sClient> vClients)
+{
+	fstream myFile;
+	myFile.open(fileName, ios::out); //OverWrite.
+
+	string dataLine;
+
+	if(myFile.is_open())
+	{
+		for (sClient& c : vClients) 
+		{
+			if(c.markForUpdate == true)
+			{
+				cout << "Enter PinCode? ";
+				cin >> c.pinCode;
+
+				cout << "Enter Name? ";
+				cin >> c.name;
+
+				cout << "Enter Phone? ";
+				cin >> c.phone;
+
+				cout << "Enter Account Balance? ";
+				cin >> c.accountBalance;
+
+				dataLine = convertRecordToLine(c);
+				myFile << dataLine << endl;
+			}
+			else
+			{
+				dataLine = convertRecordToLine(c);
+				myFile << dataLine << endl;
+			}
+		}
+
+		myFile.close();
+	}
+
+	return vClients;
+}
+
+bool updateClientByAccountNumber(string accountNumber, vector <sClient> &vClients)
+{
+	sClient client;
+	char answer = 'n';
+
+	if(findRecordByAccountNumber(client, vClients, accountNumber))
+	{
+		printClientRecord(client);
+
+		cout << "\n\nAre You Sure You Want To Update This Client? y/n ? ";
+		cin >> answer;
+		if(answer == 'y' || answer == 'Y')
+		{
+			markClientForUpdateByAccountNumber(accountNumber, vClients);
+			saveClientsDataToFile(clientFileName, vClients);
+			
+			//refresh clients:
+			vClients = loadClientsDataFromFile(clientFileName);
+
+			cout << "\n\nClient Updated Successfully";
+			return true;
+		}
+	}
+	else
+	{
+		cout << "\nClient with Account Number (" << accountNumber << ") is Not Found!";
+		return false;
+	}
+}
+
+int main()
+{
+	vector <sClient> vClients = loadClientsDataFromFile(clientFileName);
+	string accountNumber = enterAccountNumber("Please Enter Account Number?: ");
+
+	updateClientByAccountNumber(accountNumber, vClients);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+const string clientFileName = "Clients_Data_Record.txt";
+
+string enterAccountNumber(string message)
+{
+	string accountNumber;
+	cout << message;
+	cin >> accountNumber;
+	return accountNumber;
+}
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+	bool markForUpdate = false;
+};
+
+vector<string>vSplit(string text, string delim)
+{
+	vector<string>vString;
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	return vString;
+}
+
+string convertRecordToLine(sClient client, string seperator = "#//#")
+{
+	string stClientRecord = "";
+
+	stClientRecord += client.accountNumber + seperator;
+	stClientRecord += client.pinCode + seperator;
+	stClientRecord += client.name + seperator;
+	stClientRecord += client.phone + seperator;
+	stClientRecord += to_string(client.accountBalance);
+
+	return stClientRecord;
+}
+
+sClient convertLineToRecord(string line, string seperator = "#//#")
+{
+	sClient client;
+	vector<string>vClientData;
+
+	vClientData = vSplit(line, seperator);
+
+	client.accountNumber = vClientData[0];
+	client.pinCode = vClientData[1];
+	client.name = vClientData[2];
+	client.phone = vClientData[3];
+	client.accountBalance = stod(vClientData[4]);
+
+	return client;
+}
+
+vector <sClient> loadClientsDataFromFile(string fileName)
+{
+
+	vector<sClient> vClients;
+	fstream fileRecord;
+	fileRecord.open(fileName, ios::in); //Read Mode.
+
+	if (fileRecord.is_open())
+	{
+		string line;
+		sClient client;
+		while (getline(fileRecord, line))
+		{
+			client = convertLineToRecord(line);
+			vClients.push_back(client);
+		}
+
+		fileRecord.close();
+	}
+
+	return vClients;
+}
+
+void printClientRecord(sClient client)
+{
+	cout << "Account Number : " << client.accountNumber << endl;
+	cout << "pin Code       : " << client.pinCode << endl;
+	cout << "Name           : " << client.name << endl;
+	cout << "Phone          : " << client.phone << endl;
+	cout << "Account Balance: " << client.accountBalance << endl;
+}
+
+bool findRecordByAccountNumber(sClient &client, vector<sClient> vClients, string& accountNumber)
+{
+	for(sClient &c : vClients)
+	{
+		if (c.accountNumber == accountNumber)
+		{
+			client = c;
+			return true;
+		}
+	}
+	return false;
+}
+
+vector<sClient> saveClientsDataToFile(string fileName, vector<sClient> vClients)
+{
+	fstream myFile;
+	myFile.open(fileName, ios::out); //OverWrite.
+
+	string dataLine;
+
+	if(myFile.is_open())
+	{
+		for (sClient& c : vClients) 
+		{
+			dataLine = convertRecordToLine(c);
+			myFile << dataLine << endl;
+		}
+		myFile.close();
+	}
+
+	return vClients;
+}
+
+sClient changeClientRecord(string accountNumber)
+{
+	sClient client;
+
+	client.accountNumber = accountNumber;
+
+	cout << "Enter Pin Code? ";
+	getline(cin >> ws, client.pinCode);
+
+	cout << "Enter Name? ";
+	getline(cin, client.name);
+
+	cout << "Enter Phone Number? ";
+	getline(cin, client.phone);
+
+	cout << "Enter Account Balance? ";
+	cin >> (cin, client.accountBalance);
+
+	return client;
+}
+
+bool updateClientByAccountNumber(string accountNumber, vector <sClient> &vClients)
+{
+	sClient client;
+	char answer = 'n';
+
+	if(findRecordByAccountNumber(client, vClients, accountNumber))
+	{
+		printClientRecord(client);
+
+		cout << "\n\nAre You Sure You Want To Update This Client? y/n ? ";
+		cin >> answer;
+		if(answer == 'y' || answer == 'Y')
+		{
+
+
+			for(sClient& c : vClients)
+			{
+				if(c.accountNumber == accountNumber)
+				{
+					c = changeClientRecord(accountNumber);
+					break;
+				}
+			}
+
+			saveClientsDataToFile(clientFileName, vClients);
+
+			cout << "\n\nClient Updated Successfully";
+			return true;
+		}
+	}
+	else
+	{
+		cout << "\nClient with Account Number (" << accountNumber << ") is Not Found!";
+		return false;
+	}
+}
+
+int main()
+{
+	vector <sClient> vClients = loadClientsDataFromFile(clientFileName);
+	string accountNumber = enterAccountNumber("Please Enter Account Number?: ");
+
+	updateClientByAccountNumber(accountNumber, vClients);
+
+	return 0;
+}

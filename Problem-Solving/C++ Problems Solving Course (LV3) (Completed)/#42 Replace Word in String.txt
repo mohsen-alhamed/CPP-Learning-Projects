@@ -1,0 +1,95 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void replaceWordInString(string s1, vector<string>vString)
+{
+	string delim = " ";
+	short pos = 0;
+	string sWord;
+
+	while ((pos = s1.find(delim)) != std::string::npos)
+	{
+		sWord = s1.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		s1.erase(0, pos + delim.length());
+	}
+
+	if (s1 != "")
+	{
+		vString.push_back(s1);
+	}
+
+	for (int i = 0; i < vString.size() - 1; i++)
+	{
+		if(vString[i] == "Jordan")
+		{
+			vString[i] = "USA";
+		}
+
+		cout << vString[i] << " ";
+	}
+}
+
+int main()
+{
+	vector<string>vString;
+	string s1 = "Welcome to Jordan , Jordan is a nice country.";
+
+	cout << s1 << endl;
+
+	replaceWordInString(s1, vString);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+string replaceWordInStringUsingBuiltInFunction(string s1, string stringToReplace, string replaceTo)
+{
+	short pos = s1.find(stringToReplace);
+
+	while(pos != std::string::npos)
+	{
+		s1 = s1.replace(pos, stringToReplace.length(), replaceTo);
+		pos = s1.find(stringToReplace);
+	}
+
+	return s1;
+
+}
+
+int main()
+{
+	string s1 = "Welcome to Jordan , Jordan is a nice country.";
+	string stringToReplace = "Jordan";
+	string replaceTo = "USA";
+
+	cout << "\nOriginal String\n" << s1;
+	cout << "\nString After Replace:";
+	cout << "\n" << replaceWordInStringUsingBuiltInFunction(s1, stringToReplace, replaceTo);
+	
+	return 0;
+}

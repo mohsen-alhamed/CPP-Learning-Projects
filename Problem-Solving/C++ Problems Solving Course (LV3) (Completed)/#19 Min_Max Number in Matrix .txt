@@ -1,0 +1,79 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			cout << setw(3) << arr[i][j] << "  ";
+		}
+		cout << endl;
+	}
+}
+
+void printMaxNumberInMatrix(int arr[3][3], short rows, short cols)
+{
+	short max = arr[0][0];
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if(arr[i][j] > max)
+			{
+				max = arr[i][j];
+			}
+		}
+	}
+	cout << "Maximum Numbber is " << max << endl;
+}
+
+void printMinNumberInMatrix(int arr[3][3], short rows, short cols)
+{
+	short min = arr[0][0];
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if(min > arr[i][j])
+			{
+				min = arr[i][j];
+			}
+		}
+	}
+	cout << "Minimum Numbber is " << min << endl;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3] =
+	{
+		{100, 2, 3},
+		{-3, 5, 1},
+		{7, 551, 313}
+	};
+
+	//print matrix:
+	cout << "the following is matrix:" << endl;
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//print the Max number matrix:
+	printMaxNumberInMatrix(arr, 3, 3);
+	printMinNumberInMatrix(arr, 3, 3);
+	
+	return 0;
+}

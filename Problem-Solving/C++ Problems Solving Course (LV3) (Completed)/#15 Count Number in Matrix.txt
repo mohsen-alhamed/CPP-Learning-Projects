@@ -1,0 +1,79 @@
+My/Abu-Hadhoud Solution:
+
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+int readNumber(string message)
+{
+	int number;
+	cout << message;
+	cin >> number;
+	return number;
+}
+
+int randomNumber(int from, int to) // 1 ... 100
+{
+	int ranNum = rand() % (to - from + 1) + from; // (100 - 1 + 1) + 100;
+	return ranNum;
+}
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d   ", 1, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+int countMatrix(int arr[3][3], short rows, short cols, int givenNumber)
+{
+	int count = 0;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if(arr[i][j] == givenNumber)
+			{
+				count++;
+			}
+		}
+	}
+	return count;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[3][3] =
+	{
+		{8, 0, 0},
+		{0, 8, 0},
+		{0, 0, 8}
+	};
+	//fill matrix with numbers:
+	cout << "the following is matrix1:" << endl;
+
+	//print matrix:
+	printMatrix(arr, 3, 3);
+
+	cout << endl;
+
+	//read the number:
+	//print how many time the given number apeared:
+	cout << "the count of the number in the matrix = " << countMatrix(arr, 3, 3, readNumber("Enter the Number to Count in Matrix:"));
+
+	return 0;
+}

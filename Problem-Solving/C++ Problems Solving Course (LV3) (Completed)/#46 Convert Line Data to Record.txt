@@ -1,0 +1,205 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+void transferDataToVector(string dataRecord, vector<string>&vString)
+{
+	string  delim = "#//#";
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = dataRecord.find(delim)) != std::string::npos)
+	{
+		sWord = dataRecord.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		dataRecord.erase(0, pos + delim.length());
+
+	}
+
+	if (dataRecord != "")
+	{
+		vString.push_back(dataRecord);
+	}
+}
+
+sClient ReadNewClientFromVector(vector<string>&vString, sClient &client)
+{
+	
+	for(int i = 0; i < vString.size(); i++)
+	{
+		if(i == 0)
+		{
+			client.accountNumber = vString[i];
+		}
+		else if(i == 1)
+		{
+			client.pinCode = vString[i];
+		}
+		else if (i == 2)
+		{
+			client.name = vString[i];
+		}
+		else if (i == 3)
+		{
+			client.phone = vString[i];
+		}
+		else if (i == 4)
+		{
+			client.accountBalance = stod(vString[i]);
+		}
+	}
+
+	return client;
+}
+
+void printStructuredDataRecord(sClient client)
+{
+	cout << "Account Number : " << client.accountNumber << endl;
+	cout << "pin Code       : " << client.pinCode << endl;
+	cout << "Name           : " << client.name << endl;
+	cout << "Phone          : " << client.phone << endl;
+	cout << "Account Balance: " << client.accountBalance << endl;
+}
+
+int main()
+{
+	sClient client;
+	vector<string>vString;
+	short count = 0;
+	string dataRecord = "A150#//#1234#//#Mohsen Al-hamed#//#737800074#//#5270.000000";
+
+	cout << "Line Record is:\n";
+	cout << dataRecord;
+	
+	//transfer each data to a vector:
+	transferDataToVector(dataRecord, vString);
+
+	//take each data and stores it in a structure(match data type):
+	ReadNewClientFromVector(vString, client);
+
+	cout << "\n\nThe Following is  The Extracted Client Record:\n\n";
+
+	//print the structured record:
+	printStructuredDataRecord(client);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+struct sClient
+{
+	string accountNumber;
+	string pinCode;
+	string name;
+	string phone;
+	double accountBalance = 0;
+};
+
+vector<string>vSplit(string text, string delim)
+{
+	vector<string>vString;
+
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+
+	return vString;
+}
+
+sClient convertLineToRecord(string line, string seperator = "#//#")
+{
+	sClient client;
+	vector<string>vClientData;
+
+	vClientData = vSplit(line, seperator);
+
+	client.accountNumber = vClientData[0];
+	client.pinCode = vClientData[1];
+	client.name = vClientData[2];
+	client.phone = vClientData[3];
+	client.accountBalance = stod(vClientData[4]);
+
+	return client;
+}
+
+void printClientRecord(sClient client)
+{
+	cout << "Account Number : " << client.accountNumber << endl;
+	cout << "pin Code       : " << client.pinCode << endl;
+	cout << "Name           : " << client.name << endl;
+	cout << "Phone          : " << client.phone << endl;
+	cout << "Account Balance: " << client.accountBalance << endl;
+}
+
+int main()
+{
+	string dataRecord = "A150#//#1234#//#Mohsen Al-hamed#//#737800074#//#5270.000000";
+	cout << "Line Record is:\n";
+	cout << dataRecord;
+	
+	sClient client = convertLineToRecord(dataRecord);
+
+	cout << "\n\nThe Following is  The Extracted Client Record:\n\n";
+
+	printClientRecord(client);
+
+	return 0;
+}
+
+
+
+
+
+
+
+

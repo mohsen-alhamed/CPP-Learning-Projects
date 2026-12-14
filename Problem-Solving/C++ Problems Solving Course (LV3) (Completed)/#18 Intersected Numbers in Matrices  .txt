@@ -1,0 +1,90 @@
+My/Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+void printMatrix(int arr[3][3], short rows, short cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			printf("%0*d   ", 2, arr[i][j]);
+		}
+		cout << endl;
+	}
+}
+
+bool checkIfNumberExists(int arr[3][3], short rows, short cols, int number)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if (arr[i][j] == number)
+				return 1;
+		}
+	}
+	return 0;
+}
+
+void printIntersectedNumbers(int arr1[3][3], int arr2[3][3], short rows, short cols)
+{
+	short intersected;
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			intersected = arr1[i][j];
+			
+			if (checkIfNumberExists(arr2, rows, cols, intersected)) 
+			{
+				cout << intersected << "  ";
+			}
+		}
+	}
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr1[3][3] =
+	{
+		{1, 2, 3},
+		{4, 5, 6},
+		{7, 8, 9}
+	};
+
+	int arr2[3][3] =
+	{
+		{1, 2, 3},
+		{4, 5, 6},
+		{7, 8, 9}
+	};
+
+	//print matrix1:
+	cout << "the following is matrix1:" << endl;
+	printMatrix(arr1, 3, 3);
+
+	cout << endl;
+
+	//print matrix2:
+	cout << "the following is matrix2:" << endl;
+	printMatrix(arr2, 3, 3);
+
+	cout << endl;
+
+	//print the intersected numbers in both matrices:
+	cout << "Interected numbers are:" << endl;
+	printIntersectedNumbers(arr1, arr2, 3, 3);
+	
+	return 0;
+}

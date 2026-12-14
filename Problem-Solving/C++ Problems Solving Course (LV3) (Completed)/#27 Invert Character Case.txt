@@ -1,0 +1,85 @@
+My Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+char enterLetter(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+
+}
+
+void invertCharaterCase(char letter)
+{
+	if(isupper(letter))
+	{
+		cout << "Char after inverting case:\n";
+		cout << char(tolower(letter));
+	}
+	else
+	{
+		cout << "Char after inverting case:\n";
+		cout << char(toupper(letter));
+	}
+}
+
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	char letter = enterLetter("Please Enter a Character:\n");
+
+	invertCharaterCase(letter);
+
+	return 0;
+}
+--=================================================================================================
+Abu-Hadhoud Solution:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+char enterLetter(string message)
+{
+	char letter;
+	cout << message;
+	cin >> letter;
+	return letter;
+
+}
+
+char invertCharaterCase(char letter)
+{
+	return isupper(letter) ? tolower(letter) : toupper(letter);
+}
+
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	char letter = enterLetter("Please Enter a Character:\n");
+	cout << "Char after inverting case:\n";
+	letter = invertCharaterCase(letter);
+	cout << letter;
+
+	return 0;
+}

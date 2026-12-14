@@ -1,0 +1,240 @@
+My Solution#1:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+//#1 Enter String From User:
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#2 store the string inside a vector:
+void storeStringInVector (string text, vector<string>&vString)
+{
+	string  delim = " ";
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+}
+
+//#3 Enter The Word That Need to Be Replaced:
+string wordToBeReplaced(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#4 Enter The Replacment Word:
+string replacementWord(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#5 Replace The Chosen Word And Print The String After The Replace(Match Case):
+void replaceWordMatchCase(string replaceWord, string replacement, vector<string>vString)
+{
+	cout << "Replace with Match Case:\n";
+	for(string &strv : vString)
+	{
+		if(strv == replaceWord)
+		{
+			strv = replacement;
+		}
+		cout << strv << " ";
+	}
+
+}
+
+//#6 Replace The Chosen Word And Print The String After The Replace(No Match Case):
+void replaceWordNoMatchCase(string replacedWord, string replacement, vector<string>vString)
+{
+	cout << "Replace with No Match Case:\n";
+	transform(replacedWord.begin(), replacedWord.end(), replacedWord.begin(), ::tolower);
+
+	for (int i = 0; i < vString.size(); i++)
+	{
+		transform(vString[i].begin(), vString[i].end(), vString[i].begin(), ::tolower);
+
+		if (vString[i] == replacedWord)
+		{
+			vString[i] = replacement;
+		}
+		cout << vString[i] << " ";
+	}
+
+}
+
+int main()
+{
+	vector<string>vString;
+	string s1 = enterString("Please Enter a String: ");
+
+	storeStringInVector(s1, vString);
+
+	string replacedWord = wordToBeReplaced("Please Enter The Word You Want To Be Replaced: ");
+
+	string replacement = replacementWord("Please Enter The Replacement Word: ");
+
+	cout << endl;
+
+	replaceWordMatchCase(replacedWord, replacement, vString);
+
+	cout << endl << endl;
+
+	replaceWordNoMatchCase(replacedWord, replacement, vString);
+
+	return 0;
+}
+--=================================================================================================
+My Solution#2:
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+#include <time.h>
+#include <cctype>
+#include <ctime>
+#include <string>
+#include <fstream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+//#1 Enter String From User:
+string enterString(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#2 store the string inside a vector:
+void storeStringInVector (string text, vector<string>&vString)
+{
+	string  delim = " ";
+	short pos = 0;
+	string sWord;
+
+	while ((pos = text.find(delim)) != std::string::npos)
+	{
+		sWord = text.substr(0, pos);
+		if (sWord != "")
+		{
+			vString.push_back(sWord);
+		}
+
+		text.erase(0, pos + delim.length());
+
+	}
+
+	if (text != "")
+	{
+		vString.push_back(text);
+	}
+}
+
+//#3 Enter The Word That Need to Be Replaced:
+string wordToBeReplaced(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#4 Enter The Replacment Word:
+string replacementWord(string message)
+{
+	string text;
+	cout << message;
+	getline(cin, text);
+	return text;
+}
+
+//#5 Replace The Chosen Word And Print The String After The Replace(Match Case):
+string replaceWordMatchCase(string replaceWord, string replacement, vector<string>vString)
+{
+
+	string allString = "";
+
+	for(string &strv : vString)
+	{
+		if(strv == replaceWord)
+		{
+			strv = replacement;
+		}
+		allString = allString + strv + " ";
+	}
+	return allString;
+}
+
+//#6 Replace The Chosen Word And Print The String After The Replace(No Match Case):
+string replaceWordNoMatchCase(string replacedWord, string replacement, vector<string>vString)
+{
+	transform(replacedWord.begin(), replacedWord.end(), replacedWord.begin(), ::tolower);
+	string allString = "";
+
+	for (int i = 0; i < vString.size(); i++)
+	{
+		transform(vString[i].begin(), vString[i].end(), vString[i].begin(), ::tolower);
+
+		if (vString[i] == replacedWord)
+		{
+			vString[i] = replacement;
+		}
+		allString = allString + vString[i] + " ";
+	}
+	return allString;
+}
+
+int main()
+{
+	vector<string>vString;
+
+	string s1 = enterString("Please Enter a String: ");
+	string replacedWord = wordToBeReplaced("Please Enter The Word You Want To Be Replaced: ");
+	string replacement = replacementWord("Please Enter The Replacement Word: ");
+
+	storeStringInVector(s1, vString);
+
+	cout << "\nReplace with Match Case:\n";
+	cout << replaceWordMatchCase(replacedWord, replacement, vString) << endl;
+
+	cout << "\nReplace with No Match Case:\n";
+	cout << replaceWordNoMatchCase(replacedWord, replacement, vString) << endl;
+
+	return 0;
+}
